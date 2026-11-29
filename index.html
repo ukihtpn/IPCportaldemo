@@ -54,6 +54,7 @@ function brandStatik(balik){
   const fn = balik ? U : B; if (!hospUbah()) return;
   brandNod(document.body, fn);
   try { document.title = fn(document.title); } catch(e){}
+  document.querySelectorAll('a[href^="tel:"]').forEach(a => { const v = fn(a.getAttribute('href')); if (v !== a.getAttribute('href')) a.setAttribute('href', v); });
   document.querySelectorAll('meta[content]').forEach(m => { const v = fn(m.getAttribute('content')); if (v !== m.getAttribute('content')) m.setAttribute('content', v); });
 }
 /* Dipanggil bila tetapan hospital diterima daripada pelayan */
@@ -1591,8 +1592,10 @@ document.addEventListener('DOMContentLoaded', function(){
   .rk-fasa span.on{ background:#ffd23f; color:#2a1d00; } .rk-fasa span.ok{ background:rgba(61,220,151,.18); color:#8ff0c4; }
   .rk-pact{ display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; }
   .rk-pact .rk-b.o{ background:transparent; color:#fff; border-color:rgba(255,255,255,.35); }
-  .dev-credit{ text-align:center; font-size:11px; line-height:1.5; color:#5b6b7f; padding:16px 14px 26px; opacity:.9; }
-  .dev-credit b{ font-weight:800; }
+  .dev-credit{ position:fixed; left:0; right:0; bottom:0; z-index:960; text-align:center; font-size:10px; letter-spacing:.4px; line-height:1; padding:0 8px 6px; color:rgba(15,47,92,.5); text-shadow:0 0 3px rgba(255,255,255,.55); pointer-events:none; user-select:none; -webkit-user-select:none; }
+  body:has(#screen-auth:not(.hidden)) .dev-credit{ color:rgba(255,255,255,.45); text-shadow:none; }
+  body{ padding-bottom:32px; } .splash{ padding-bottom:38px; }
+  @media print{ .dev-credit{ display:none; } }
 </style>
 </head>
 <body>
@@ -2203,7 +2206,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </section>
 
     <div class="footer-links">
-      <a id="lnkEpsaDash" target="_blank" rel="noopener">📊 EPSA Dashboard</a>
+      <a id="lnkEpsaDash" class="hidden" target="_blank" rel="noopener">📊 EPSA Dashboard</a>
       <a href="tel:1153">☎️ UKI ext. 1153</a>
       <button class="fb-btn" id="bFeedback" onclick="bukaMaklumBalas()">💬 Maklum Balas</button>
     </div>
@@ -2346,7 +2349,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="modal hidden rk" id="mRk" onclick="if(event.target===this)tutupRkModal()"><div class="sheet"><button class="x" type="button" onclick="tutupRkModal()" aria-label="Tutup">✕</button><div id="mRkBody"></div></div></div>
 <div class="modal hidden rk" id="mRkSah" onclick="if(event.target===this)this.classList.add('hidden')"><div class="sheet"><button class="x" type="button" onclick="$('mRkSah').classList.add('hidden')" aria-label="Tutup">✕</button><div id="rkSahBody"></div></div></div>
 <div class="rk-proj hidden rk" id="rkProj" role="dialog" aria-label="Mod Projektor"></div>
-<div class="dev-credit" id="devCredit" data-nobrand>Dibangunkan oleh <b>Dr. Siti Saihah Selamat &amp; Dr. Aneesa Tharek</b> · Unit IPC HTPN · <b>drsaihah&amp;draneesa.ipchtpn2026</b></div>
+<div class="dev-credit" id="devCredit" data-nobrand data-noi18n>· saihah.aneesa // ipchtpn.2026 ·</div>
 <script>
 // ===================== KONFIGURASI =====================
 const API = 'https://script.google.com/macros/s/AKfycbywB2c2X9LVt8RkbBEvW8LsK2CJYZXnR4PCyXS95tz781vwAP2n7VcOq84NYXQU2v5aHA/exec';
@@ -4559,7 +4562,7 @@ function renderLaporan(L){
     </tbody></table>`).join('')}
     ${L.bkN ? `<div class="rp-note" style="color:#0e5f66"><b>Staf bukan klinikal:</b> ${L.bkN} staf tidak dikira dalam pematuhan EPSA (tidak wajib). Kuiz Kesedaran IPC: ${L.bkLulus}/${L.bkN} lulus.</div>` : ''}
     <div class="rp-note"><b>Nota:</b> Data daripada Portal Latihan IPC HTPN (rekod sijil EPSA). ${L.belum.length ? `<span>Tindakan diperlukan: ${L.N - L.m1} staf belum lengkap M1, ${L.N - L.m2} staf belum lengkap M2. Mohon Ketua Jabatan memastikan staf melengkapkan modul dan memuat naik sijil melalui portal.</span>` : ''}</div>
-    <div class="rp-foot">Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${esc(L.tarikh)} ${esc(L.masa)} | drsaihah&amp;draneesa.ipchtpn2026</div>`);
+    <div class="rp-foot">Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${esc(L.tarikh)} ${esc(L.masa)} | saihah.aneesa // ipchtpn.2026</div>`);
   $('lapNote').innerHTML = L.emelHod ? `Emel HOD: <b>${esc(L.emelHod)}</b>. Muat turun PDF/Word dahulu, kemudian lampirkan dalam emel.` : 'Emel HOD belum diisi untuk jabatan ini (tab <b>Jabatan</b> dalam Excel). Muat turun laporan dahulu, kemudian lampirkan dalam emel.';
   const body = B(`Assalamualaikum / Salam sejahtera${L.hod ? ' ' + L.hod : ''},\n\nDilampirkan Laporan Pematuhan Latihan IPC EPSA bagi Jabatan ${L.jab} bertarikh ${L.tarikh}.\n\nRingkasan:\n- Jumlah staf: ${L.N}\n- Modul 1: ${pct(L.m1, L.N)}% (${L.m1}/${L.N})\n- Modul 2: ${pct(L.m2, L.N)}% (${L.m2}/${L.N})\n- Belum lengkap Modul 1 & 2: ${L.belum.length} staf (senarai nama dalam lampiran)\n\nMohon jasa baik Tuan/Puan untuk memastikan staf terlibat melengkapkan modul EPSA dan memuat naik sijil melalui Portal Latihan IPC HTPN.\n\nSekian, terima kasih.\nUnit Kawalan Infeksi, HTPN`);
   $('bEmelHod').href = `mailto:${encodeURIComponent(L.emelHod || '')}?subject=${encodeURIComponent('Laporan Pematuhan Latihan IPC EPSA — ' + L.jab)}&body=${encodeURIComponent(body)}`;
@@ -4606,7 +4609,7 @@ $('bPdf').onclick = async () => {
     doc.setFontSize(8.5); doc.setTextColor(60);
     doc.text(doc.splitTextToSize(B(`Nota: Data daripada Portal Latihan IPC HTPN (rekod sijil EPSA). ${L.belum.length ? `Tindakan diperlukan: ${L.N - L.m1} staf belum lengkap M1, ${L.N - L.m2} staf belum lengkap M2.` : ''}`), 182), 14, y);
     const pages = doc.getNumberOfPages();
-    for (let i = 1; i <= pages; i++){ doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(140); doc.text(B(`Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${L.tarikh} ${L.masa} | drsaihah&draneesa.ipchtpn2026 | Muka ${i}/${pages}`), 105, 290, { align:'center' }); }
+    for (let i = 1; i <= pages; i++){ doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(140); doc.text(B(`Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${L.tarikh} ${L.masa} | saihah.aneesa // ipchtpn.2026 | Muka ${i}/${pages}`), 105, 290, { align:'center' }); }
     await simpanFail(`Laporan_EPSA_${L.jab.replace(/[^A-Za-z0-9]+/g, '_')}_${new Date().toISOString().slice(0,10)}.pdf`, doc.output('blob'));
   } catch(e){ toast('Gagal jana PDF: ' + e.message); }
   finally { busy(b, false); }
@@ -4638,7 +4641,7 @@ $('bWord').onclick = async () => {
         cell(x.m1 ? 'Ya' : 'Belum', { w: 800, color: x.m1 ? '0B8A63' : 'B3261E', bold: true }), cell(x.m2 ? 'Ya' : 'Belum', { w: 800, color: x.m2 ? '0B8A63' : 'B3261E', bold: true }) ] }))
         : [new D.TableRow({ children:[ cell(S.kosong, { span: 5 }) ] })])], [600, 3900, 2900, 800, 800]), P('', { after: 160 })]);
     const doc = new D.Document({ sections:[{ properties:{ page:{ size:{ width: 11906, height: 16838 }, margin:{ top: 1000, bottom: 1000, left: 1100, right: 1100 } } },
-      footers:{ default: new D.Footer({ children:[ P(B(`Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${L.tarikh} ${L.masa} | drsaihah&draneesa.ipchtpn2026`), { size: 14, color:'888888', align: D.AlignmentType.CENTER }) ] }) },
+      footers:{ default: new D.Footer({ children:[ P(B(`Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${L.tarikh} ${L.masa} | saihah.aneesa // ipchtpn.2026`), { size: 14, color:'888888', align: D.AlignmentType.CENTER }) ] }) },
       children:[ P('LAPORAN PEMATUHAN LATIHAN IPC EPSA', { bold:true, size: 30, color:'1D4E8A' }), P(B('Hospital Tengku Permaisuri Norashikin (HTPN)'), { bold:true, size: 22, color:'1D4E8A' }),
         P(`Unit Kawalan Infeksi (UKI)  |  Tarikh: ${L.tarikh}  |  Masa: ${L.masa}`, { size: 18, color:'555555' }),
         P(`Laporan Jabatan: ${L.jab}${L.hod ? '  |  Kepada: ' + L.hod + ' (Ketua Jabatan)' : ''}`, { size: 18, color:'555555', after: 200 }),
@@ -6316,7 +6319,7 @@ async function rkcLaporan(id, btn){
   try { const c0 = JSON.parse(ls('ipcConfig') || 'null'); if (c0 && c0.ok){ STATE.config = c0; try { aplikasiIdentiti(c0.hospital || {}); } catch(e){} renderKursusTicker(); } } catch(e){}
   try { const c = await apiGet({ type:'config' }); if (c.ok){ STATE.config = c; ls('ipcConfig', JSON.stringify(c)); try { aplikasiIdentiti(c.hospital || {}); } catch(e){} } } catch(e){}
   const p = (STATE.config && STATE.config.pautan) || {};
-  $('lnkEpsaDash').href = p.epsaDashboard || 'https://ipchtpn.github.io/EPSA-IPC-TRAINING-DASHBOARD/';
+  if (p.epsaDashboard){ $('lnkEpsaDash').href = p.epsaDashboard; $('lnkEpsaDash').classList.remove('hidden'); } else { $('lnkEpsaDash').classList.add('hidden'); }
   muatRujukan(); renderKursusTicker();
   $('lnkEpsaIpc').href = p.epsaIpc || 'https://www.epsa.gov.my/';
   if (STATE.profil) renderProgress();
