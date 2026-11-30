@@ -1596,6 +1596,21 @@ document.addEventListener('DOMContentLoaded', function(){
   body:has(#screen-auth:not(.hidden)) .dev-credit{ color:rgba(255,255,255,.45); text-shadow:none; }
   body{ padding-bottom:32px; } .splash{ padding-bottom:38px; }
   @media print{ .dev-credit{ display:none; } }
+  .or-hari{ margin-top:12px; padding-top:10px; border-top:1px dashed #cfe3f5; }
+  .or-hari-t{ font-weight:800; color:#0f2f5c; margin-bottom:6px; }
+  .or-hari .btn{ margin-top:8px; }
+  .or-step{ font-size:13.5px; margin-top:8px; color:#17314f; } .or-step.ok{ color:#086b4c; font-weight:600; }
+  .ortest{ position:fixed; inset:0; z-index:1300; background:rgba(10,30,60,.55); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:14px; }
+  .ortest.hidden{ display:none; }
+  .ortest-box{ background:#fff; border-radius:16px; max-width:560px; width:100%; margin:auto; padding:16px 16px 14px; box-shadow:0 20px 50px rgba(0,0,0,.3); }
+  .ot-head{ display:flex; justify-content:space-between; align-items:center; color:#0f2f5c; }
+  .ot-bar{ height:6px; background:#e3eef9; border-radius:4px; overflow:hidden; margin:8px 0 14px; } .ot-bar i{ display:block; height:100%; background:#1576d1; }
+  .ot-q{ font-weight:700; font-size:16px; line-height:1.45; margin-bottom:12px; color:#0f2f5c; }
+  .ot-opt{ display:block; width:100%; text-align:left; border:1.5px solid #cfe0f1; background:#f7fbff; border-radius:12px; padding:11px 12px; margin-bottom:9px; font:inherit; font-size:14.5px; line-height:1.4; cursor:pointer; color:#17314f; }
+  .ot-opt.sel{ border-color:#1576d1; background:#e6f1fd; } .ot-opt b{ display:inline-block; width:22px; color:#1576d1; }
+  .ot-foot{ display:flex; gap:8px; justify-content:space-between; margin-top:8px; }
+  .ot-skor{ text-align:center; font-size:38px; font-weight:800; color:#1576d1; margin:10px 0 4px; }
+  .ot-r{ border-radius:10px; padding:9px 11px; margin-bottom:8px; font-size:13.5px; line-height:1.45; } .ot-r.ok{ background:#e9f7ef; } .ot-r.no{ background:#fdecec; }
 </style>
 </head>
 <body>
@@ -2350,6 +2365,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="modal hidden rk" id="mRkSah" onclick="if(event.target===this)this.classList.add('hidden')"><div class="sheet"><button class="x" type="button" onclick="$('mRkSah').classList.add('hidden')" aria-label="Tutup">✕</button><div id="rkSahBody"></div></div></div>
 <div class="rk-proj hidden rk" id="rkProj" role="dialog" aria-label="Mod Projektor"></div>
 <div class="dev-credit" id="devCredit" data-nobrand data-noi18n>· saihah.aneesa // ipchtpn.2026 ·</div>
+<div class="ortest hidden" id="orTest" role="dialog" aria-modal="true"><div class="ortest-box" id="orTBox"></div></div>
 <script>
 // ===================== KONFIGURASI =====================
 const API = 'https://script.google.com/macros/s/AKfycbywB2c2X9LVt8RkbBEvW8LsK2CJYZXnR4PCyXS95tz781vwAP2n7VcOq84NYXQU2v5aHA/exec';
@@ -6678,5 +6694,132 @@ document.querySelectorAll('.lang-sw button').forEach(b => b.addEventListener('cl
 setLang(LANG);
 
 </script>
+<script>
+/* UJIAN ORIENTASI — hadir, pre-test, post-test (semua dalam portal staf) */
+var OU = { s: null, at: 0, t: null, timer: null };
+function orBhs(){ return (typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'ms'; }
+function orT(ms, en){ return orBhs() === 'en' ? en : ms; }
+function orRalat(teks){ const el = document.getElementById('orHMsg'); if (el){ el.className = 'msg err'; el.innerHTML = esc(teks); } }
+async function orPanelMuat(paksa){
+  const p = STATE.profil, o = p && p.orientasi, box = document.getElementById('orBody');
+  if (OU.timer){ clearTimeout(OU.timer); OU.timer = null; }
+  if (!box || !p || !o || o.dibatalUKI || /hadir/i.test(o.status || '') || o.tarikh > ymd(new Date())){ OU.s = null; const x = document.getElementById('orHari'); if (x) x.remove(); return; }
+  if (!document.getElementById('orHari')) box.insertAdjacentHTML('beforeend', '<div id="orHari" class="or-hari"></div>');
+  if (!paksa && OU.s && Date.now() - OU.at < 20000){ orPanelRender(); return; }
+  document.getElementById('orHari').innerHTML = '<div style="text-align:center;padding:8px 0"><span class="spinner dark"></span></div>';
+  try { OU.s = await apiPost({ type: 'orientasi_hari', id: p.id }); } catch(e){ OU.s = { ok: false, rangkaian: true }; }
+  OU.at = Date.now(); orPanelRender();
+}
+function orPanelRender(){
+  const s = OU.s, p = STATE.profil, o = p && p.orientasi;
+  let box = document.getElementById('orHari');
+  if (!s || !o || /hadir/i.test(o.status || '') || o.dibatalUKI){ if (box) box.remove(); return; }
+  if (!box){ const b = document.getElementById('orBody'); if (!b) return; b.insertAdjacentHTML('beforeend', '<div id="orHari" class="or-hari"></div>'); box = document.getElementById('orHari'); }
+  if (s.ok === false){ box.innerHTML = '<p class="muted-note">⚠ ' + esc(s.rangkaian ? orT('Tidak dapat memuatkan status orientasi hari ini. Sila muat semula halaman.', 'Could not load today’s orientation status. Please reload the page.') : s.error) + '</p>'; return; }
+  if (!s.ada || s.lengkap){ box.innerHTML = ''; return; }
+  let h = '<div class="or-hari-t">' + orT('Hari orientasi anda', 'Your orientation day') + '</div><div class="msg" id="orHMsg"></div>';
+  if (!s.dalamTempoh){ h += '<p class="muted-note">' + orT('Tempoh untuk melengkapkan ujian telah tamat. Sila hubungi UKI.', 'The period to complete the tests has ended. Please contact UKI.') + '</p>'; }
+  else if (!s.hadir){
+    h += s.hariIni
+      ? '<button class="btn btn-primary btn-block" onclick="orHadirKlik(this)">✅ ' + orT('Saya hadir', 'I am present') + '</button>'
+      : '<p class="muted-note">' + orT('Kehadiran hanya boleh ditanda pada hari tempahan anda.', 'Attendance can only be marked on your booked day.') + '</p>';
+  } else {
+    h += '<div class="or-step ok">✅ ' + orT('Kehadiran direkod', 'Attendance recorded') + ' ' + esc(s.masaHadir) + (s.lewat ? ' · ' + orT('lewat', 'late') : '') + '</div>';
+    if (!s.pre) h += '<button class="btn btn-primary btn-block" onclick="orMula(\'pre\', this)">📝 ' + orT('Mula pre-test', 'Start pre-test') + '</button>';
+    else {
+      h += '<div class="or-step ok">✅ Pre-test: ' + s.pre.betul + '/' + s.pre.jumlah + '</div>';
+      if (!s.post){
+        if (s.postBolehKini) h += '<button class="btn btn-primary btn-block" onclick="orMula(\'post\', this)">📝 ' + orT('Mula post-test', 'Start post-test') + '</button>';
+        else {
+          h += '<button class="btn btn-ghost btn-block" disabled>📝 Post-test</button><p class="muted-note">' + orT('Post-test dibuka pada', 'Post-test opens at') + ' <b>' + esc(s.postBukaTeks) + '</b> ' + orT('(selepas sesi tamat).', '(after the session ends).') + '</p>';
+          const tunggu = Math.max(30000, (s.postBuka || 0) - Date.now() + 1500);
+          OU.timer = setTimeout(function(){ orPanelMuat(true); }, Math.min(tunggu, 3600000));
+        }
+      }
+    }
+  }
+  box.innerHTML = h;
+}
+async function orHadirKlik(btn){
+  busy(btn, true, orT('Merekod…', 'Recording…'));
+  try {
+    const d = await apiPost({ type: 'orientasi_hadir', id: STATE.profil.id });
+    if (d && d.ok !== false){ OU.s = d; OU.at = Date.now(); orPanelRender(); return; }
+    busy(btn, false); orRalat((d && d.error) || orT('Gagal merekod kehadiran.', 'Could not record attendance.'));
+  } catch(e){ busy(btn, false); orRalat(orT('Sambungan gagal. Cuba lagi.', 'Connection failed. Please try again.')); }
+}
+async function orMula(jenis, btn){
+  busy(btn, true, orT('Memuatkan…', 'Loading…'));
+  try {
+    const d = await apiPost({ type: 'orientasi_soalan', id: STATE.profil.id, jenis: jenis });
+    busy(btn, false);
+    if (!d || d.ok === false){ orRalat((d && d.error) || orT('Gagal memuatkan soalan.', 'Could not load the questions.')); return; }
+    OU.t = { jenis: jenis, soalan: d.soalan, i: 0, jaw: {}, fasa: 'soal' };
+    document.getElementById('orTest').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    orTRender();
+  } catch(e){ busy(btn, false); orRalat(orT('Sambungan gagal. Cuba lagi.', 'Connection failed. Please try again.')); }
+}
+function orTRender(){
+  const T = OU.t, box = document.getElementById('orTBox'); if (!T || !box) return;
+  if (T.fasa === 'hasil'){ box.innerHTML = orTHasil(); return; }
+  const L = orBhs(), n = T.soalan.length, nama = T.jenis === 'pre' ? 'Pre-test' : 'Post-test';
+  const q = T.soalan[T.i], x = q[L], pilih = T.jaw[q.no] || '', abjad = ['A', 'B', 'C', 'D'];
+  let h = '<div class="ot-head"><b>' + nama + '</b><span>' + (T.i + 1) + ' / ' + n + '</span></div><div class="ot-bar"><i style="width:' + Math.round((T.i + 1) / n * 100) + '%"></i></div>';
+  h += '<div class="ot-q">' + esc(x.q) + '</div>';
+  x.o.forEach(function(teks, k){ if (!teks) return; h += '<button class="ot-opt' + (pilih === abjad[k] ? ' sel' : '') + '" onclick="orPilih(\'' + abjad[k] + '\')"><b>' + abjad[k] + '</b> ' + esc(teks) + '</button>'; });
+  h += '<div class="msg" id="orTMsg"></div><div class="ot-foot">';
+  h += T.i > 0 ? '<button class="btn btn-ghost" onclick="orUndur()">← ' + orT('Kembali', 'Back') + '</button>' : '<button class="btn btn-ghost" onclick="orTutup(true)">' + orT('Tutup', 'Close') + '</button>';
+  h += T.i < n - 1
+    ? '<button class="btn btn-primary" onclick="orSeterusnya()"' + (pilih ? '' : ' disabled') + '>' + orT('Seterusnya', 'Next') + ' →</button>'
+    : '<button class="btn btn-primary" onclick="orHantar(this)"' + (pilih ? '' : ' disabled') + '>' + orT('Hantar jawapan', 'Submit answers') + '</button>';
+  box.innerHTML = h + '</div>';
+}
+function orPilih(k){ const T = OU.t; T.jaw[T.soalan[T.i].no] = k; orTRender(); }
+function orSeterusnya(){ OU.t.i++; orTRender(); document.getElementById('orTest').scrollTop = 0; }
+function orUndur(){ OU.t.i--; orTRender(); document.getElementById('orTest').scrollTop = 0; }
+async function orHantar(btn){
+  const T = OU.t, tak = T.soalan.findIndex(function(q){ return !T.jaw[q.no]; });
+  if (tak >= 0){ T.i = tak; orTRender(); const m = document.getElementById('orTMsg'); if (m){ m.className = 'msg err'; m.textContent = orT('Sila jawab semua soalan.', 'Please answer all questions.'); } return; }
+  busy(btn, true, orT('Menghantar…', 'Submitting…'));
+  const ralat = function(teks){ busy(btn, false); const m = document.getElementById('orTMsg'); if (m){ m.className = 'msg err'; m.textContent = teks; } };
+  try {
+    const d = await apiPost({ type: 'orientasi_jawab', id: STATE.profil.id, jenis: T.jenis, jawapan: T.jaw });
+    if (!d || d.ok === false) return ralat((d && d.error) || orT('Gagal menghantar. Cuba lagi.', 'Could not submit. Please try again.'));
+    T.hasil = d; T.fasa = 'hasil';
+    if (T.jenis === 'pre' && OU.s){ OU.s.pre = { betul: d.betul, jumlah: d.jumlah }; OU.at = Date.now(); }
+    if (T.jenis === 'post' && STATE.profil && STATE.profil.orientasi) STATE.profil.orientasi.status = 'Hadir';
+    orTRender(); document.getElementById('orTest').scrollTop = 0;
+  } catch(e){ ralat(orT('Sambungan gagal. Cuba lagi.', 'Connection failed. Please try again.')); }
+}
+function orTHasil(){
+  const T = OU.t, d = T.hasil, L = orBhs(), n = d.jumlah;
+  let h = '<div class="ot-head"><b>' + (T.jenis === 'pre' ? 'Pre-test' : 'Post-test') + '</b></div><div class="ot-skor">' + d.betul + ' / ' + n + '</div>';
+  if (T.jenis === 'pre'){
+    h += '<p class="muted-note" style="text-align:center">' + orT('Pre-test selesai. Jawapan dan penerangan dipaparkan selepas post-test.', 'Pre-test complete. Answers and explanations are shown after the post-test.') + '</p>';
+  } else {
+    if (d.pre) h += '<p style="text-align:center;margin:0 0 8px"><b>Pre-test ' + d.pre.betul + '/' + d.pre.jumlah + '</b> → <b>Post-test ' + d.betul + '/' + n + '</b></p>';
+    h += '<div class="msg ok">✅ ' + orT('Orientasi anda telah direkodkan lengkap. Terima kasih!', 'Your orientation has been recorded as complete. Thank you!') + '</div>';
+    if (d.butir) d.butir.forEach(function(b){
+      const q = T.soalan[b.no - 1][L], idx = ['A', 'B', 'C', 'D'].indexOf(b.betul);
+      h += '<div class="ot-r ' + (b.ok ? 'ok' : 'no') + '"><b>' + b.no + '. ' + (b.ok ? '✓' : '✗') + '</b> ' + esc(q.q) + '<br>' + orT('Jawapan betul', 'Correct answer') + ': <b>' + esc(b.betul) + '. ' + esc(q.o[idx] || '') + '</b>' + (b.pen && b.pen[L] ? '<br><i>' + esc(b.pen[L]) + '</i>' : '') + '</div>';
+    });
+  }
+  return h + '<div class="ot-foot" style="justify-content:center"><button class="btn btn-primary" onclick="orTutup()">' + orT('Tutup', 'Close') + '</button></div>';
+}
+function orTutup(batal){
+  document.getElementById('orTest').classList.add('hidden'); document.body.style.overflow = '';
+  const T = OU.t; OU.t = null;
+  if (batal) return;
+  if (T && T.jenis === 'post' && T.fasa === 'hasil'){ try { renderOrientasiCard(); } catch(e){} } else orPanelMuat(true);
+}
+(function(){
+  const asal = renderOrientasiCard;
+  renderOrientasiCard = function(){ asal(); try { orPanelMuat(); } catch(e){} };
+  const sl = setLang;
+  setLang = function(l){ const r = sl.apply(this, arguments); try { orPanelRender(); if (OU.t) orTRender(); } catch(e){} return r; };
+})();
+try { if (STATE && STATE.profil) renderOrientasiCard(); } catch(e){}
+</script>
+
 </body>
 </html>
