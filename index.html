@@ -68,14 +68,19 @@ function aplikasiIdentiti(h){
   brandStatik();
 }
 /* SUIS MODUL — nilai asal semua HIDUP; ditimpa oleh config.suis daripada Tetapan */
-var SUIS = { orientasi:true, kursus:true, laporanKursus:true };
+var SUIS = { orientasi:true, kursus:true, laporanKursus:true, ipcgo:true, lencana:true, arked:true, maklumBalas:true };
 try { var _s0 = JSON.parse(localStorage.getItem('ipcSuis') || 'null'); if (_s0 && typeof _s0 === 'object') Object.keys(SUIS).forEach(function(k){ if (typeof _s0[k] === 'boolean') SUIS[k] = _s0[k]; }); } catch(e){}
-function suisAktif(k){ return k === 'laporanKursus' ? (SUIS.laporanKursus !== false && SUIS.kursus !== false) : SUIS[k] !== false; }
+function suisAktif(k){ return k === 'laporanKursus' ? (SUIS.laporanKursus !== false && SUIS.kursus !== false) : k === 'lencana' ? (SUIS.lencana !== false && SUIS.ipcgo !== false) : SUIS[k] !== false; }
 function suisKelas(){
   if (!document.body) return;
   document.body.classList.toggle('mod-off-orientasi', !suisAktif('orientasi'));
   document.body.classList.toggle('mod-off-kursus', !suisAktif('kursus'));
   document.body.classList.toggle('mod-off-laporan-kursus', !suisAktif('laporanKursus'));
+  document.body.classList.toggle('mod-off-ipcgo', !suisAktif('ipcgo'));
+  document.body.classList.toggle('mod-off-lencana', !suisAktif('lencana'));
+  document.body.classList.toggle('mod-off-arked', !suisAktif('arked'));
+  document.body.classList.toggle('mod-off-maklum', !suisAktif('maklumBalas'));
+  if (typeof suisKhas === 'function') suisKhas();
 }
 function suisTerap(s){
   Object.keys(SUIS).forEach(function(k){ SUIS[k] = !(s && typeof s === 'object' && s[k] === false); });
@@ -1634,6 +1639,15 @@ document.addEventListener('DOMContentLoaded', function(){
   body.mod-off-kursus #rkProj, body.mod-off-kursus #sec-kursus, body.mod-off-kursus #sec-rk,
   body.mod-off-kursus .co-nav a[href="#sec-kursus"], body.mod-off-kursus .co-nav a[href="#sec-rk"]{ display:none !important; }
   body.mod-off-laporan-kursus [onclick*="rkcLaporan"]{ display:none !important; }
+  /* Modul pilihan: IPC GO!, lencana, arked, rujukan, maklum balas */
+  body.mod-off-ipcgo #cJom, body.mod-off-ipcgo #v-arena{ display:none !important; }
+  body.mod-off-lencana #pLencana, body.mod-off-lencana #boxLencana, body.mod-off-lencana #kpiGrid .kpi.gold, body.mod-off-lencana #ljKpi .kpi.gold, body.mod-off-lencana .st-row .lc, body.mod-off-lencana .st-row .lc-h,
+  body.mod-off-lencana .ss-lc, body.mod-off-lencana .sf-lc{ display:none !important; }
+  body.mod-off-lencana .st-row{ grid-template-columns:minmax(0,1fr) 40px 40px 78px; }
+  @media (max-width:480px){ body.mod-off-lencana .st-row{ grid-template-columns:minmax(0,1fr) 30px 30px 72px; } }
+  body.mod-off-arked #pArked, body.mod-off-arked #sec-tanding, body.mod-off-arked .co-nav a[href="#sec-tanding"]{ display:none !important; }
+  body.mod-off-maklum #bFeedback, body.mod-off-maklum #mFeedback, body.mod-off-maklum #sec-fb, body.mod-off-maklum .co-nav a[href="#sec-fb"], body.mod-off-maklum [onclick*="bukaMaklumBalas"]{ display:none !important; }
+
 </style>
 </head>
 <body>
@@ -2070,7 +2084,7 @@ document.addEventListener('DOMContentLoaded', function(){
               <h4>🔔 Peringatan</h4>
               <div id="coIngat"><span class="spinner dark"></span></div>
             </div>
-            <div class="co-box">
+            <div class="co-box" id="boxLencana">
               <h4>Lencana 5 latihan kawalan infeksi</h4>
               <div id="badgeDist"></div>
               <h4 style="margin-top:16px">🏆 Jabatan juara lencana</h4>
@@ -4505,7 +4519,7 @@ function renderStaf(){
     $('stSum').innerHTML = B(`<div class="ss-h">📋 Ringkasan ${esc($('fJab').value === 'SEMUA' ? 'semua jabatan' : $('fJab').value)} · <b>${nBK}</b> staf pentadbiran</div>
       <div class="ss-grid"><div class="ss bad"><b>${nBK - lul}</b><span>belum lulus Modul Latihan Khas</span><small>${Math.round(pct(lul, nBK))}% sudah lulus</small></div>
       <div class="ss ok"><b>${lul}</b><span>lulus Modul Latihan Khas</span><small>e-sijil dijana</small></div>
-      <div class="ss"><b>${d.staf.filter(x => x.lencana >= (x.penuh || 6)).length}</b><span>dapat 5 lencana</span><small>Wira IPC HTPN</small></div></div>`); }
+      <div class="ss ss-lc"><b>${d.staf.filter(x => x.lencana >= (x.penuh || 6)).length}</b><span>dapat 5 lencana</span><small>Wira IPC HTPN</small></div></div>`); }
   const jabLbl = $('fJab').value === 'SEMUA' ? B('HTPN') : $('fJab').value;
   const grp = B(`Peringatan daripada Unit Kawalan Infeksi (UKI) HTPN — ${jabLbl}:\nStaf berikut belum lengkap EPSA Modul 1/2 (WAJIB). Sila lengkapkan di EPSA dan upload sijil melalui Portal Latihan IPC HTPN: ${pautanPortal()}\n\n`) + belum.slice(0, 80).map((s, i) => `${i + 1}. ${s.nama} — belum ${belumTeks(s)}`).join('\n') + (belum.length > 80 ? `\n…dan ${belum.length - 80} lagi` : '');
   $('bulkBar').innerHTML = `<span><b>${list.length}</b> staf dipaparkan${belum.length ? ` · <b style="color:var(--coral)">${belum.length}</b> belum lengkap wajib` : ''}</span>
@@ -4517,7 +4531,7 @@ function renderStaf(){
   CO.eks = { list, jab: (STATE._cariGlobal || $('fJab').value === 'SEMUA') ? 'Semua jabatan' : $('fJab').value };
   if (list.length) $('bulkBar').insertAdjacentHTML('beforeend', `<span class="ek-btns"><button class="btn btn-ghost btn-sm" type="button" onclick="ekSenaraiPdf(this)" title="Muat turun senarai seperti yang ditapis (PDF)">⬇ PDF</button><button class="btn btn-ghost btn-sm" type="button" onclick="ekSenaraiXlsx(this)" title="Muat turun senarai seperti yang ditapis (Excel)">⬇ Excel</button></span>`);
   if (!list.length){ $('stafList').innerHTML = '<p class="muted-note" style="padding:12px 0;">Tiada staf untuk tapisan ini.</p>'; $('bMore').classList.add('hidden'); return; }
-  $('stafList').innerHTML = `<div class="st-row st-head"><span>${!N && nBK ? 'Nama / Jawatan · Unit' : 'Nama / Jawatan'}</span>${!N && nBK ? '<span style="grid-column:span 2">Modul Khas</span>' : '<span>M1</span><span>M2</span>'}<span>Lencana</span><span>Hubungi</span></div>` +
+  $('stafList').innerHTML = `<div class="st-row st-head"><span>${!N && nBK ? 'Nama / Jawatan · Unit' : 'Nama / Jawatan'}</span>${!N && nBK ? '<span style="grid-column:span 2">Modul Khas</span>' : '<span>M1</span><span>M2</span>'}<span class="lc-h">Lencana</span><span>Hubungi</span></div>` +
     list.slice(0, CO.shown).map(s => { const bk = !wajibEpsaJS(s), ok = bk ? !!s.kuiz : s.m1 && s.m2;
       if (bk) return `<div class="st-row">
         <span class="st-n" onclick="bukaStaf('${esc(s.id)}')" title="Lihat / kemas kini maklumat"><b>${esc(s.nama)}</b><small>${esc(s.jawatan || s.jawatanStd)}${s.wad ? ' · ' + esc(s.wad) : ''}${($('fJab').value === 'SEMUA' || STATE._cariGlobal) ? ' · <b style="display:inline;color:#1576d1">' + esc(s.jabatan) + '</b>' : ''}</small></span>
@@ -4843,10 +4857,11 @@ $('bSqPlay').onclick = () => { if (!SQ.items.filter(q => q.aktif).length) return
 const FB_SKALA = [['😞','Sangat tidak setuju'],['🙁','Tidak setuju'],['😐','Neutral'],['🙂','Setuju'],['😍','Sangat setuju']];
 const FB_BAHAGIAN = ['Modul EPSA & upload sijil', 'IPC GO! (permainan)', 'Bahan Rujukan', 'Tempahan Orientasi', 'Lencana & hadiah'];
 const FB = { q1:0, q2:0, q3:0, bahagian:[] };
+function fbBahagianBuka(b){ return !((b === 'IPC GO! (permainan)' && !suisAktif('ipcgo')) || (b === 'Tempahan Orientasi' && !suisAktif('orientasi')) || (b === 'Lencana & hadiah' && !suisAktif('lencana'))); }
 function lukisFbForm(){
   document.querySelectorAll('.fb-stars').forEach(el => { el.innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-v="${n}" aria-label="${n} bintang">⭐</button>`).join(''); });
   document.querySelectorAll('.fb-scale').forEach(el => { el.innerHTML = FB_SKALA.map(([e, t], i) => `<button type="button" data-v="${i + 1}" aria-label="${t}"><span>${e}</span><small>${t}</small></button>`).join(''); });
-  $('fbChips').innerHTML = FB_BAHAGIAN.map(b => `<button type="button" data-b="${esc(b)}">${esc(b)}</button>`).join('');
+  $('fbChips').innerHTML = FB_BAHAGIAN.filter(fbBahagianBuka).map(b => `<button type="button" data-b="${esc(b)}">${esc(b)}</button>`).join('');
   document.querySelectorAll('.fb-stars, .fb-scale').forEach(el => el.querySelectorAll('button').forEach(b => b.onclick = () => {
     const q = el.dataset.q, v = Number(b.dataset.v); FB[q] = v; bunyi('klik');
     el.querySelectorAll('button').forEach(x => x.classList.toggle('on', el.classList.contains('fb-stars') ? Number(x.dataset.v) <= v : Number(x.dataset.v) === v));
@@ -4855,7 +4870,7 @@ function lukisFbForm(){
   $('fbChips').querySelectorAll('button').forEach(b => b.onclick = () => { const v = b.dataset.b;
     FB.bahagian = FB.bahagian.includes(v) ? FB.bahagian.filter(x => x !== v) : FB.bahagian.concat(v); b.classList.toggle('on'); });
 }
-function semakFb(){ $('bFbSend').disabled = !(FB.q1 && FB.q2 && FB.q3); }
+function semakFb(){ $('bFbSend').disabled = !(FB.q1 && FB.q2 && (FB.q3 || !suisAktif('ipcgo'))); }
 function bukaMaklumBalas(){
   FB.q1 = FB.q2 = FB.q3 = 0; FB.bahagian = []; lukisFbForm(); $('fbKomen').value = ''; $('fbAnon').checked = false;
   $('fbForm').classList.remove('hidden'); $('fbDone').classList.add('hidden'); msg('fbMsg', ''); semakFb();
@@ -4867,7 +4882,7 @@ $('bFbSend').onclick = async () => {
   const p = STATE.profil || {}, anon = $('fbAnon').checked, b = $('bFbSend'); busy(b, true, 'Menghantar…'); msg('fbMsg', '');
   try {
     const d = await apiPost({ type:'maklum_balas', id: anon ? '' : p.id, nama: anon ? '' : p.nama, jabatan: p.jabatan || '', kategori: p.kategori || '',
-      q1: FB.q1, q2: FB.q2, q3: FB.q3, bahagian: FB.bahagian.join(', '), komen: $('fbKomen').value.trim(), tanpaNama: anon });
+      q1: FB.q1, q2: FB.q2, q3: suisAktif('ipcgo') ? FB.q3 : 3, bahagian: FB.bahagian.join(', '), komen: $('fbKomen').value.trim(), tanpaNama: anon });
     if (!d.ok){ msg('fbMsg', esc(d.error || 'Gagal menghantar.'), 'err'); return; }
     $('fbForm').classList.add('hidden'); $('fbDone').classList.remove('hidden'); bunyi('betul');
   } catch(e){ msg('fbMsg', '⚠ Gagal sambung ke pelayan.', 'err'); }
@@ -4888,7 +4903,7 @@ function renderCoFeedback(){
   const j = $('fbJab').value, L = CFB.items.filter(x => !j || x.jabatan === j), n = L.length;
   const avg = k => n ? (L.reduce((a, x) => a + (Number(x[k]) || 0), 0) / n) : 0;
   const f1 = v => n ? v.toFixed(1) : '–';
-  $('fbKpi').innerHTML = [[n, 'Jumlah respons', ''], [f1(avg('q1')) + ' ⭐', 'Penilaian keseluruhan (/5)', 'acc'], [f1(avg('q2')), 'Mudah digunakan (/5)', 'acc'], [f1(avg('q3')), 'IPC GO! membantu (/5)', 'gold']]
+  $('fbKpi').innerHTML = [[n, 'Jumlah respons', ''], [f1(avg('q1')) + ' ⭐', 'Penilaian keseluruhan (/5)', 'acc'], [f1(avg('q2')), 'Mudah digunakan (/5)', 'acc'], [f1(avg('q3')), 'IPC GO! membantu (/5)', 'gold']].filter(x => suisAktif('ipcgo') || x[1].indexOf('IPC GO!') < 0)
     .map(([v, l, c]) => `<div class="kpi ${c}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
   const kira = FB_BAHAGIAN.map(b => [b, L.filter(x => String(x.bahagian || '').includes(b)).length]).sort((a, b) => b[1] - a[1]);
   const mx = Math.max(1, ...kira.map(k => k[1]));
@@ -5212,7 +5227,7 @@ function lukisStaf(){
   const ptdS = s.jabatan === jabPtdJS(), U = senaraiUnitJS();
   $('sfBody').innerHTML = `<div class="sf-h">${esc(s.nama)}</div>
     <div class="sf-sub">${esc(s.id)} · ${esc(s.jabatan || 'Belum ada jabatan')} · ${esc(s.jawatan || '-')}${s.logMasuk ? ' · log masuk terakhir ' + esc(s.logMasuk) : ' · belum pernah log masuk'}</div>
-    <div class="sf-chips">${mods.map(m => `<span class="${s.modul.includes(m) ? 'y' : (m <= 2 ? 'n' : '')}">M${m} ${s.modul.includes(m) ? '✓' : '✗'}</span>`).join('')}<span>🏅 ${lc}/${Object.keys(s.badges).length - (/bukan/i.test(s.kategori || '') ? 1 : 0)} lencana</span></div>
+    <div class="sf-chips">${mods.map(m => `<span class="${s.modul.includes(m) ? 'y' : (m <= 2 ? 'n' : '')}">M${m} ${s.modul.includes(m) ? '✓' : '✗'}</span>`).join('')}<span class="sf-lc">🏅 ${lc}/${Object.keys(s.badges).length - (/bukan/i.test(s.kategori || '') ? 1 : 0)} lencana</span></div>
     <div class="sf-grid">
       <div class="wide"><label>Nama penuh (seperti dalam IC)</label><input id="sfNama" class="upper" value="${esc(s.nama)}"></div>
       <div><label>No. K/P atau Pasport</label><input id="sfKp" maxlength="15" value="${esc(s.noKp)}" placeholder="12 digit, atau no. pasport"><small>4 nombor terakhir = ID log masuk</small></div>
@@ -6901,8 +6916,23 @@ try { if (STATE && STATE.profil) renderOrientasiCard(); } catch(e){}
   ['loadCoOrientasi','bukaKalendar','muatBulan','orPanelMuat'].forEach(function(n){ jaga(n, 'orientasi'); });
   var rk = window.renderOrientasiCard;
   if (typeof rk === 'function') window.renderOrientasiCard = function(){ if (!suisAktif('orientasi')){ var c = document.getElementById('cOrientasi'); if (c) c.classList.add('hidden'); return; } return rk.apply(this, arguments); };
+  ['muatJuara'].forEach(function(n){ jaga(n, 'arked'); });
+  jaga('loadCoFeedback', 'maklumBalas');
+  jaga('syncBadgesFromGames', 'ipcgo');
+  // Soalan permainan: bila IPC GO! dimatikan, hanya Kuiz Bukan Klinikal (kuiz wajib staf pentadbiran) kekal
+  var sq = window.sqSenarai;
+  if (typeof sq === 'function') window.sqSenarai = function(){ var l = sq.apply(this, arguments); return suisAktif('ipcgo') ? l : l.filter(function(x){ return x.key === 'kuizbk'; }); };
+  var pl = window.pilihSqLencana;
+  if (typeof pl === 'function') window.pilihSqLencana = function(k){ if (!suisAktif('ipcgo') && k !== 'kuizbk') k = 'kuizbk'; return pl.call(this, k); };
   suisKelas();
 })();
+/* Penyesuaian kecil bagi modul pilihan (dipanggil oleh suisKelas) */
+function suisKhas(){
+  function nama(a, baru){ if (!a) return; var sp = a.querySelector('span'); if (!sp) return; if (!sp.dataset.asal) sp.dataset.asal = sp.textContent; sp.textContent = baru === null ? sp.dataset.asal : baru; }
+  if (!suisAktif('lencana')) document.querySelectorAll('option[value="lencana5"]').forEach(function(o){ o.remove(); });
+  nama(document.querySelector('.co-nav a[href="#sec-soalan"]'), suisAktif('ipcgo') ? null : 'Soalan Kuiz');
+}
+suisKelas();
 </script>
 </body>
 </html>
