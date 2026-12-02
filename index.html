@@ -4601,7 +4601,7 @@ function renderLaporan(L){
     </tbody></table>`).join('')}
     ${L.bkN ? `<div class="rp-note" style="color:#0e5f66"><b>Staf bukan klinikal:</b> ${L.bkN} staf tidak dikira dalam pematuhan EPSA (tidak wajib). Kuiz Kesedaran IPC: ${L.bkLulus}/${L.bkN} lulus.</div>` : ''}
     <div class="rp-note"><b>Nota:</b> Data daripada Portal Latihan IPC HTPN (rekod sijil EPSA). ${L.belum.length ? `<span>Tindakan diperlukan: ${L.N - L.m1} staf belum lengkap M1, ${L.N - L.m2} staf belum lengkap M2. Mohon Ketua Jabatan memastikan staf melengkapkan modul dan memuat naik sijil melalui portal.</span>` : ''}</div>
-    <div class="rp-foot">Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${esc(L.tarikh)} ${esc(L.masa)} | saihah.aneesa // ipchtpn.2026</div>`);
+    <div class="rp-foot">Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${esc(L.tarikh)} ${esc(L.masa)}</div>`);
   $('lapNote').innerHTML = L.emelHod ? `Emel HOD: <b>${esc(L.emelHod)}</b>. Muat turun PDF/Word dahulu, kemudian lampirkan dalam emel.` : 'Emel HOD belum diisi untuk jabatan ini (tab <b>Jabatan</b> dalam Excel). Muat turun laporan dahulu, kemudian lampirkan dalam emel.';
   const body = B(`Assalamualaikum / Salam sejahtera${L.hod ? ' ' + L.hod : ''},\n\nDilampirkan Laporan Pematuhan Latihan IPC EPSA bagi Jabatan ${L.jab} bertarikh ${L.tarikh}.\n\nRingkasan:\n- Jumlah staf: ${L.N}\n- Modul 1: ${pct(L.m1, L.N)}% (${L.m1}/${L.N})\n- Modul 2: ${pct(L.m2, L.N)}% (${L.m2}/${L.N})\n- Belum lengkap Modul 1 & 2: ${L.belum.length} staf (senarai nama dalam lampiran)\n\nMohon jasa baik Tuan/Puan untuk memastikan staf terlibat melengkapkan modul EPSA dan memuat naik sijil melalui Portal Latihan IPC HTPN.\n\nSekian, terima kasih.\nUnit Kawalan Infeksi, HTPN`);
   $('bEmelHod').href = `mailto:${encodeURIComponent(L.emelHod || '')}?subject=${encodeURIComponent('Laporan Pematuhan Latihan IPC EPSA — ' + L.jab)}&body=${encodeURIComponent(body)}`;
@@ -4648,7 +4648,7 @@ $('bPdf').onclick = async () => {
     doc.setFontSize(8.5); doc.setTextColor(60);
     doc.text(doc.splitTextToSize(B(`Nota: Data daripada Portal Latihan IPC HTPN (rekod sijil EPSA). ${L.belum.length ? `Tindakan diperlukan: ${L.N - L.m1} staf belum lengkap M1, ${L.N - L.m2} staf belum lengkap M2.` : ''}`), 182), 14, y);
     const pages = doc.getNumberOfPages();
-    for (let i = 1; i <= pages; i++){ doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(140); doc.text(B(`Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${L.tarikh} ${L.masa} | saihah.aneesa // ipchtpn.2026 | Muka ${i}/${pages}`), 105, 290, { align:'center' }); }
+    for (let i = 1; i <= pages; i++){ doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(140); doc.text(B(`Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${L.tarikh} ${L.masa} | Muka ${i}/${pages}`), 105, 290, { align:'center' }); }
     await simpanFail(`Laporan_EPSA_${L.jab.replace(/[^A-Za-z0-9]+/g, '_')}_${new Date().toISOString().slice(0,10)}.pdf`, doc.output('blob'));
   } catch(e){ toast('Gagal jana PDF: ' + e.message); }
   finally { busy(b, false); }
@@ -4680,7 +4680,7 @@ $('bWord').onclick = async () => {
         cell(x.m1 ? 'Ya' : 'Belum', { w: 800, color: x.m1 ? '0B8A63' : 'B3261E', bold: true }), cell(x.m2 ? 'Ya' : 'Belum', { w: 800, color: x.m2 ? '0B8A63' : 'B3261E', bold: true }) ] }))
         : [new D.TableRow({ children:[ cell(S.kosong, { span: 5 }) ] })])], [600, 3900, 2900, 800, 800]), P('', { after: 160 })]);
     const doc = new D.Document({ sections:[{ properties:{ page:{ size:{ width: 11906, height: 16838 }, margin:{ top: 1000, bottom: 1000, left: 1100, right: 1100 } } },
-      footers:{ default: new D.Footer({ children:[ P(B(`Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${L.tarikh} ${L.masa} | saihah.aneesa // ipchtpn.2026`), { size: 14, color:'888888', align: D.AlignmentType.CENTER }) ] }) },
+      footers:{ default: new D.Footer({ children:[ P(B(`Portal Latihan IPC HTPN | Unit Kawalan Infeksi | Dijana: ${L.tarikh} ${L.masa}`), { size: 14, color:'888888', align: D.AlignmentType.CENTER }) ] }) },
       children:[ P('LAPORAN PEMATUHAN LATIHAN IPC EPSA', { bold:true, size: 30, color:'1D4E8A' }), P(B('Hospital Tengku Permaisuri Norashikin (HTPN)'), { bold:true, size: 22, color:'1D4E8A' }),
         P(`Unit Kawalan Infeksi (UKI)  |  Tarikh: ${L.tarikh}  |  Masa: ${L.masa}`, { size: 18, color:'555555' }),
         P(`Laporan Jabatan: ${L.jab}${L.hod ? '  |  Kepada: ' + L.hod + ' (Ketua Jabatan)' : ''}`, { size: 18, color:'555555', after: 200 }),
@@ -5415,6 +5415,7 @@ function pilihCoTarikh(t){
   const st = statusHari(h);
   $('coDay').innerHTML = `<h4>${esc(tarikhPanjang(t))}</h4>
     <div class="dstat">${h.ditutup ? `🚫 Ditutup sepanjang hari — ${esc(h.ditutup)}` : `${st.n} staf ditempah · ${h.slots.length} slot × ${h.slots[0] ? h.slots[0].kapasiti : COR.data.kapasiti} tempat`}${h.lepas ? ' · (tarikh lepas)' : ''}</div>
+    ${coUjRingkas(h, t)}
     <div class="co-tools">
       <input id="coSebab" placeholder="Sebab tutup (cth: Cuti umum, mesyuarat)">
       ${h.ditutup ? `<button class="btn btn-ghost btn-sm" onclick="coTutup('${t}','SEMUA',true,this)">✅ Buka semula tarikh</button>` : `<button class="btn btn-danger btn-sm" onclick="coTutup('${t}','SEMUA',false,this)">🚫 Tutup sepanjang hari</button>`}
@@ -5424,12 +5425,56 @@ function pilihCoTarikh(t){
         <button class="co-slot-h" onclick="togSlot('${t}','${esc(s.masa)}',${i})"><span class="tm">${esc(masaCantik(s.masa))}</span>
           <span class="cnt ${s.ditutup ? 'cl' : penuh ? 'full' : n ? 'has' : ''}">${s.ditutup ? 'Ditutup' : `${n}/${s.kapasiti} staf`}</span><span aria-hidden="true">▾</span></button>
         <div class="co-slot-b">
-          ${n ? s.staf.map(x => `<div class="co-name"><span><b>${esc(x.nama)}</b><small>${esc(x.jabatan || '')}${x.telefon ? ' · ' + esc(x.telefon) : ''}</small></span>
+          ${n ? s.staf.map(x => `<div class="co-name"><span><b>${esc(x.nama)}</b><small>${esc(x.jabatan || '')}${x.telefon ? ' · ' + esc(x.telefon) : ''}</small>${coUjLabel(x, t)}</span>
             ${t <= ymd(new Date()) ? `<button type="button" class="btn btn-sm hd-btn ${/hadir/i.test(x.status || '') ? 'btn-primary' : 'btn-ghost'}" data-t="${t}" data-m="${esc(s.masa)}" data-id="${esc(x.id || '')}" data-n="${esc(x.nama)}" data-h="${/hadir/i.test(x.status || '') ? '0' : '1'}" onclick="tandaHadir(this)" title="${/hadir/i.test(x.status || '') ? 'Tekan untuk batal pengesahan' : 'Sahkan staf ini hadir orientasi'}">${/hadir/i.test(x.status || '') ? '✓ Hadir' : 'Tanda hadir'}</button>` : ''}
             <a class="ic-btn wa" href="${waLink(x.telefon, B(`Salam ${x.nama}. Peringatan daripada UKI HTPN: orientasi Kawalan Infeksi anda pada ${tarikhPanjang(t)}, ${masaCantik(s.masa)} di Unit Kawalan Infeksi. Sila bawa surat lapor diri / arahan lantikan. Terima kasih.`))}" target="_blank" rel="noopener" title="WhatsApp">💬</a></div>`).join('') : '<p class="muted-note" style="margin:4px 0 8px;">Belum ada tempahan.</p>'}
           ${h.ditutup ? '' : s.ditutup ? `<button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="coTutup('${t}','${esc(s.masa)}',true,this)">✅ Buka semula slot</button>` : `<button class="btn btn-danger btn-sm" style="margin-top:8px" onclick="coTutup('${t}','${esc(s.masa)}',false,this)">🚫 Tutup slot ini</button>`}
         </div></div>`; }).join('')}
     <div id="coAffected"></div>`;
+}
+
+// ---- Kehadiran + markah orientasi (paparan koordinator) ----
+function coUjHadir(x){ return /hadir/i.test(x.status || '') || !!(x.uj && x.uj.h); }
+function coUjLabel(x, t){
+  const u = x.uj, hari = ymd(new Date());
+  if (/batal/i.test(x.status || '')) return '';
+  if (!u){
+    if (/hadir/i.test(x.status || '')) return '<small style="display:block;color:#0a7a3d">✓ Hadir (disahkan oleh UKI)</small>';
+    if (t < hari) return '<small style="display:block;color:#b42318">✗ Tiada rekod hadir</small>';
+    return '';
+  }
+  const p = [];
+  if (u.h) p.push('✅ Hadir ' + esc(u.h) + (u.l ? ' (lewat)' : '')); else p.push('Belum hadir');
+  p.push('Pre: ' + (u.pb != null ? u.pb + '/' + u.pj : '–'));
+  p.push('Post: ' + (u.qb != null ? u.qb + '/' + u.qj : '–'));
+  return '<small style="display:block;color:#0a7a3d">' + p.join(' · ') + '</small>';
+}
+function coUjRingkas(h, t){
+  if (h.ditutup) return '';
+  const hari = ymd(new Date());
+  const semua = []; h.slots.forEach(s => { if (!s.ditutup) s.staf.forEach(x => { if (!/batal/i.test(x.status || '')) semua.push(x); }); });
+  if (!semua.length) return '';
+  const hadir = semua.filter(coUjHadir).length, lengkap = semua.filter(x => /hadir/i.test(x.status || '')).length;
+  const pre = semua.filter(x => x.uj && x.uj.pb != null && x.uj.pj), post = semua.filter(x => x.uj && x.uj.qb != null && x.uj.qj);
+  const purata = (a, b, j) => a.length ? Math.round(a.reduce((n, x) => n + x.uj[b] / x.uj[j], 0) / a.length * 100) + '%' : '–';
+  const tiada = t < hari ? semua.length - hadir : 0;
+  return `<div class="dstat" style="margin:8px 0;line-height:1.7">
+    <b>📋 Ringkasan kehadiran:</b> ${semua.length} ditempah · ${hadir} hadir · ${lengkap} selesai (status Hadir)${tiada ? ` · <span style="color:#b42318">${tiada} tiada rekod hadir</span>` : ''}<br>
+    <b>📝 Purata markah:</b> pre-test ${purata(pre, 'pb', 'pj')} (${pre.length} orang) → post-test ${purata(post, 'qb', 'qj')} (${post.length} orang)
+    <div style="margin-top:6px"><button class="btn btn-ghost btn-sm" onclick="coUjCsv('hari','${t}')">⬇ Muat turun senarai hari ini (CSV)</button>
+    <button class="btn btn-ghost btn-sm" onclick="coUjCsv('bulan','${t}')">⬇ Muat turun satu bulan (CSV)</button></div></div>`;
+}
+async function coUjCsv(skop, t){
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const L = [['Tarikh', 'Slot', 'Nama', 'Jabatan', 'Telefon', 'Status tempahan', 'Masa hadir', 'Lewat', 'Pre betul', 'Pre jumlah', 'Post betul', 'Post jumlah'].map(q).join(',')];
+  (COR.data.hari || []).forEach(h => {
+    if (skop === 'hari' && h.tarikh !== t) return;
+    h.slots.forEach(s => s.staf.forEach(x => { const u = x.uj || {};
+      L.push([h.tarikh, s.masa, x.nama, x.jabatan, x.telefon, x.status, u.h || '', u.h ? (u.l ? 'Ya' : 'Tidak') : '', u.pb != null ? u.pb : '', u.pb != null ? u.pj : '', u.qb != null ? u.qb : '', u.qb != null ? u.qj : ''].map(q).join(',')); }));
+  });
+  if (L.length < 2){ toast('Tiada data untuk dimuat turun.'); return; }
+  const nama = 'Kehadiran_Orientasi_' + (skop === 'hari' ? t : COR.bulan) + '.csv';
+  await simpanFail(nama, new Blob(['﻿' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
 }
 async function tandaHadir(btn){
   const hadir = btn.dataset.h === '1'; busy(btn, true, '…');
