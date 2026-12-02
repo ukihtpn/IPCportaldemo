@@ -67,8 +67,24 @@ function aplikasiIdentiti(h){
   HOSP = baru; try { localStorage.setItem('ipcHosp', JSON.stringify(baru)); } catch(e){}
   brandStatik();
 }
+/* SUIS MODUL — nilai asal semua HIDUP; ditimpa oleh config.suis daripada Tetapan */
+var SUIS = { orientasi:true, kursus:true, laporanKursus:true };
+try { var _s0 = JSON.parse(localStorage.getItem('ipcSuis') || 'null'); if (_s0 && typeof _s0 === 'object') Object.keys(SUIS).forEach(function(k){ if (typeof _s0[k] === 'boolean') SUIS[k] = _s0[k]; }); } catch(e){}
+function suisAktif(k){ return k === 'laporanKursus' ? (SUIS.laporanKursus !== false && SUIS.kursus !== false) : SUIS[k] !== false; }
+function suisKelas(){
+  if (!document.body) return;
+  document.body.classList.toggle('mod-off-orientasi', !suisAktif('orientasi'));
+  document.body.classList.toggle('mod-off-kursus', !suisAktif('kursus'));
+  document.body.classList.toggle('mod-off-laporan-kursus', !suisAktif('laporanKursus'));
+}
+function suisTerap(s){
+  Object.keys(SUIS).forEach(function(k){ SUIS[k] = !(s && typeof s === 'object' && s[k] === false); });
+  try { localStorage.setItem('ipcSuis', JSON.stringify(SUIS)); } catch(e){}
+  suisKelas();
+}
 document.addEventListener('DOMContentLoaded', function(){
   brandStatik();
+  suisKelas();
   try { new MutationObserver(ms => { if (!hospUbah()) return;
     ms.forEach(m => { if (m.type === 'characterData') brandNod(m.target, B); else m.addedNodes.forEach(x => brandNod(x, B)); });
   }).observe(document.body, { childList:true, subtree:true, characterData:true }); } catch(e){}
@@ -1611,6 +1627,13 @@ document.addEventListener('DOMContentLoaded', function(){
   .ot-foot{ display:flex; gap:8px; justify-content:space-between; margin-top:8px; }
   .ot-skor{ text-align:center; font-size:38px; font-weight:800; color:#1576d1; margin:10px 0 4px; }
   .ot-r{ border-radius:10px; padding:9px 11px; margin-bottom:8px; font-size:13.5px; line-height:1.45; } .ot-r.ok{ background:#e9f7ef; } .ot-r.no{ background:#fdecec; }
+  /* SUIS MODUL — bahagian pilihan disembunyikan bila modul dimatikan di tab Tetapan */
+  body.mod-off-orientasi #cOrientasi, body.mod-off-orientasi #v-orientasi, body.mod-off-orientasi #sec-or, body.mod-off-orientasi #orTest,
+  body.mod-off-orientasi .co-nav a[href="#sec-or"]{ display:none !important; }
+  body.mod-off-kursus #pRk, body.mod-off-kursus #pKursus, body.mod-off-kursus #v-kursus, body.mod-off-kursus #mKursus, body.mod-off-kursus #mRk, body.mod-off-kursus #mRkSah,
+  body.mod-off-kursus #rkProj, body.mod-off-kursus #sec-kursus, body.mod-off-kursus #sec-rk,
+  body.mod-off-kursus .co-nav a[href="#sec-kursus"], body.mod-off-kursus .co-nav a[href="#sec-rk"]{ display:none !important; }
+  body.mod-off-laporan-kursus [onclick*="rkcLaporan"]{ display:none !important; }
 </style>
 </head>
 <body>
@@ -4977,7 +5000,7 @@ $('bCkCsv').onclick = () => {
 async function loadCoPeringatan(){
   const box = $('coIngat'); if (!box) return;
   let baru = Number($('navBaru').textContent) || 0, or = [];
-  try { const d = await apiPost({ type:'coord_orientasi', pin: STATE.coPin }); or = (d && d.senarai) || []; } catch(e){}
+  if (suisAktif('orientasi')) try { const d = await apiPost({ type:'coord_orientasi', pin: STATE.coPin }); or = (d && d.senarai) || []; } catch(e){}
   const hari = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
   const fmt = t => { const [y, m, dd] = t.split('-').map(Number), d = new Date(y, m - 1, dd); return `${hari[d.getDay()]}, ${dd}/${m}/${y}`; };
   const g = {}; or.forEach(x => { const k = x.tarikh + '|' + x.masa; (g[k] = g[k] || []).push(x); });
@@ -4986,7 +5009,7 @@ async function loadCoPeringatan(){
   const kad = [];
   kad.push(baru ? `<div class="ing merah"><span class="ic">🆕</span><div class="b"><b class="t">${baru} pendaftaran staf baru</b><p>Menunggu jabatan ditetapkan. Hubungi staf melalui WhatsApp dan masukkan ke jabatan.</p><button class="btn btn-primary btn-sm" type="button" onclick="coTab('sec-baru')">Urus pendaftaran →</button></div></div>`
     : `<div class="ing hijau"><span class="ic">✅</span><div class="b"><b class="t">Tiada pendaftaran baru</b><p>Semua staf yang mendaftar sudah ditetapkan jabatan.</p></div></div>`);
-  kad.push(or.length ? `<div class="ing kuning"><span class="ic">🗓️</span><div class="b"><b class="t">Orientasi akan datang: ${or.length} orang · ${tarikh.length} tarikh</b>
+  if (suisAktif('orientasi')) kad.push(or.length ? `<div class="ing kuning"><span class="ic">🗓️</span><div class="b"><b class="t">Orientasi akan datang: ${or.length} orang · ${tarikh.length} tarikh</b>
       <div class="or-sl">${slot.map(k => { const [t, m] = k.split('|'); return `<div><span>${fmt(t)} · ${esc(m)}</span><b>${g[k].length} orang</b></div>`; }).join('')}</div>
       ${Object.keys(g).length > 6 ? `<p style="margin-top:4px">+${Object.keys(g).length - 6} slot lagi</p>` : ''}
       <button class="btn btn-ghost btn-sm" type="button" onclick="coTab('sec-or')">Lihat kalendar orientasi →</button></div></div>`
@@ -6332,8 +6355,8 @@ async function rkcLaporan(id, btn){
 
 // ===================== MULA =====================
 (async function init(){
-  try { const c0 = JSON.parse(ls('ipcConfig') || 'null'); if (c0 && c0.ok){ STATE.config = c0; try { aplikasiIdentiti(c0.hospital || {}); } catch(e){} renderKursusTicker(); } } catch(e){}
-  try { const c = await apiGet({ type:'config' }); if (c.ok){ STATE.config = c; ls('ipcConfig', JSON.stringify(c)); try { aplikasiIdentiti(c.hospital || {}); } catch(e){} } } catch(e){}
+  try { const c0 = JSON.parse(ls('ipcConfig') || 'null'); if (c0 && c0.ok){ STATE.config = c0; try { aplikasiIdentiti(c0.hospital || {}); suisTerap(c0.suis); } catch(e){} renderKursusTicker(); } } catch(e){}
+  try { const c = await apiGet({ type:'config' }); if (c.ok){ STATE.config = c; ls('ipcConfig', JSON.stringify(c)); try { aplikasiIdentiti(c.hospital || {}); suisTerap(c.suis); } catch(e){} } } catch(e){}
   const p = (STATE.config && STATE.config.pautan) || {};
   if (p.epsaDashboard){ $('lnkEpsaDash').href = p.epsaDashboard; $('lnkEpsaDash').classList.remove('hidden'); } else { $('lnkEpsaDash').classList.add('hidden'); }
   muatRujukan(); renderKursusTicker();
@@ -6821,5 +6844,20 @@ function orTutup(batal){
 try { if (STATE && STATE.profil) renderOrientasiCard(); } catch(e){}
 </script>
 
+<script>
+/* SUIS MODUL — hentikan pemanggilan API bagi modul yang dimatikan */
+(function(){
+  function jaga(nama, modul){
+    var asal = window[nama]; if (typeof asal !== 'function') return;
+    window[nama] = function(){ if (!suisAktif(modul)) return Promise.resolve(); return asal.apply(this, arguments); };
+  }
+  ['loadCoKursus','rkSemakDash','rkKiraDash','rkMuat','bukaKursus','bukaRk','renderKursusTicker','rkcMuat','rkcMuatDash','rkcMuatImport'].forEach(function(n){ jaga(n, 'kursus'); });
+  jaga('rkcLaporan', 'laporanKursus');
+  ['loadCoOrientasi','bukaKalendar','muatBulan','orPanelMuat'].forEach(function(n){ jaga(n, 'orientasi'); });
+  var rk = window.renderOrientasiCard;
+  if (typeof rk === 'function') window.renderOrientasiCard = function(){ if (!suisAktif('orientasi')){ var c = document.getElementById('cOrientasi'); if (c) c.classList.add('hidden'); return; } return rk.apply(this, arguments); };
+  suisKelas();
+})();
+</script>
 </body>
 </html>
