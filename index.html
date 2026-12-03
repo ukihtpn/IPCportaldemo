@@ -1657,6 +1657,37 @@ document.addEventListener('DOMContentLoaded', function(){
   body.mod-off-maklum #bFeedback, body.mod-off-maklum #mFeedback, body.mod-off-maklum #sec-fb, body.mod-off-maklum .co-nav a[href="#sec-fb"], body.mod-off-maklum [onclick*="bukaMaklumBalas"]{ display:none !important; }
 
 </style>
+<style id="css-tetapan">
+.tp-card{ border:1.5px solid var(--line); border-radius:14px; padding:14px 16px; margin:0 0 14px; background:#fff; }
+.tp-card h4{ margin:0 0 4px; font-size:14.5px; color:var(--navy); }
+.tp-card .tp-sub{ font-size:12.5px; color:var(--muted); margin:0 0 12px; line-height:1.5; }
+.tp-f{ margin:0 0 14px; } .tp-f:last-child{ margin-bottom:0; }
+.tp-f > label.tp-l{ display:block; font-weight:700; font-size:13px; color:var(--navy); margin-bottom:4px; }
+.tp-f .tp-b{ display:block; font-size:12px; color:var(--muted); margin-top:4px; line-height:1.45; }
+.tp-f input[type=text], .tp-f input[type=number], .tp-f input[type=password], .tp-f input[type=time], .tp-f textarea{ width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #d6e8f8; border-radius:10px; font:inherit; font-size:14px; background:#fff; }
+.tp-f input[type=number]{ max-width:140px; } .tp-f textarea{ min-height:70px; resize:vertical; }
+.tp-sw{ display:flex; align-items:center; gap:12px; padding:10px 12px; border:1.5px solid #e3eef9; border-radius:12px; margin-bottom:8px; background:#fbfdff; }
+.tp-sw .tp-sw-t{ flex:1; min-width:0; } .tp-sw b{ display:block; font-size:13.5px; color:var(--navy); } .tp-sw small{ display:block; font-size:12px; color:var(--muted); margin-top:1px; }
+.tp-sw.dis{ opacity:.5; }
+.tp-tog{ position:relative; width:50px; height:28px; flex:none; } .tp-tog input{ position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; z-index:2; width:100%; height:100%; }
+.tp-tog i{ position:absolute; inset:0; border-radius:20px; background:#c9d6e4; transition:.2s; } .tp-tog i::after{ content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.25); transition:.2s; }
+.tp-tog input:checked + i{ background:#0b8a63; } .tp-tog input:checked + i::after{ left:25px; }
+.tp-tog input:focus-visible + i{ outline:3px solid #9cc7f2; outline-offset:2px; }
+.tp-ya{ font-size:11.5px; font-weight:800; width:46px; text-align:right; color:#8a99ab; } .tp-ya.on{ color:#0b8a63; }
+.tp-pre{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+.tp-hari{ display:flex; flex-wrap:wrap; gap:8px; } .tp-hari label{ position:relative; }
+.tp-hari input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; width:100%; height:100%; }
+.tp-hari span{ display:inline-block; padding:8px 13px; border:1.5px solid #d6e8f8; border-radius:20px; font-size:13px; font-weight:700; color:#2d4a68; background:#fff; }
+.tp-hari input:checked + span{ background:#1576d1; border-color:#1576d1; color:#fff; } .tp-hari input:focus-visible + span{ outline:3px solid #9cc7f2; outline-offset:2px; }
+.tp-kap{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+.tp-kap label{ font-size:12px; font-weight:700; color:var(--navy); display:block; margin-bottom:3px; }
+.tp-slot{ display:flex; align-items:center; gap:6px; margin-bottom:8px; } .tp-slot input{ max-width:150px !important; flex:1 1 0; min-width:0; padding:9px 6px !important; } .tp-slot button{ flex:none; }
+.tp-bar{ position:sticky; bottom:0; z-index:5; background:rgba(255,255,255,.96); border-top:1px solid #dbe9f7; padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px)); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+@media (max-width:900px){ .tp-bar{ bottom:74px; } }
+.tp-log{ width:100%; border-collapse:collapse; font-size:12.5px; } .tp-log th, .tp-log td{ text-align:left; padding:6px 8px; border-top:1px solid #eef3f2; vertical-align:top; word-break:break-word; } .tp-log th{ font-size:11px; text-transform:uppercase; color:var(--muted); }
+.tp-det > summary{ cursor:pointer; font-weight:800; color:var(--navy); font-size:14.5px; } .tp-det[open] > summary{ margin-bottom:10px; }
+.tp-note{ font-size:12.5px; color:#8a5a00; background:#fff7e0; border:1px solid #f3dd9a; border-radius:10px; padding:8px 12px; margin:0 0 12px; line-height:1.5; }
+</style>
 </head>
 <body>
 <div class="lang-sw" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" class="on">BM</button><button type="button" data-lang="en">EN</button></div>
@@ -2068,6 +2099,7 @@ document.addEventListener('DOMContentLoaded', function(){
           <a href="#sec-fb" data-g="lap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.8 8.8 0 0 1-4-.9L3 21l1.9-5A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Maklum Balas</span> <b id="navFb" class="hidden">0</b></a>
           <p class="cn-h only-uki">Lain-lain</p>
           <a href="#sec-liaison" class="only-uki" data-g="lain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Liaison Jabatan</span></a>
+          <a href="#sec-tetapan" class="only-uki" data-g="lain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Tetapan Hospital</span></a>
         </nav>
         <nav class="co-bot" aria-label="Menu panel">
           <button type="button" data-g="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></button>
@@ -2124,6 +2156,15 @@ document.addEventListener('DOMContentLoaded', function(){
           <h3 class="co-h">🏥 Liaison Jabatan</h3>
           <p class="co-p">Tetapkan liaison (incharge) bagi setiap jabatan dan kata laluan mereka. Liaison log masuk melalui <b>🔐 Log masuk Koordinator → Liaison Jabatan</b> dan hanya nampak staf jabatan sendiri.</p>
           <div id="liList"></div>
+        </section>
+
+        <!-- TETAPAN HOSPITAL (UKI) -->
+        <section class="co-sec" id="sec-tetapan">
+          <h3 class="co-h">⚙️ Tetapan Hospital</h3>
+          <p class="co-p">Urus tetapan hospital anda di sini tanpa perlu buka Google Sheet. Perubahan disimpan ke tab <b>Tetapan</b> yang sama, jadi Sheet sentiasa selari. Tekan <b>Simpan perubahan</b> di bawah selepas siap.</p>
+          <div id="tpBody"><span class="spinner dark"></span></div>
+          <div class="tp-bar" id="tpBar" style="display:none"><button class="btn btn-primary" id="tpSimpan" type="button">💾 Simpan perubahan</button><button class="btn btn-ghost" id="tpBatal" type="button">Batal</button><span class="msg" id="tpMsg" style="margin:0"></span></div>
+          <div class="tp-card" style="margin-top:18px"><h4>🕑 Sejarah perubahan</h4><p class="tp-sub">20-60 perubahan terakhir (siapa/bila ubah apa).</p><button class="btn btn-ghost btn-sm" id="tpLogBtn" type="button">Papar sejarah</button><div id="tpLog" style="margin-top:10px"></div></div>
         </section>
 
         <!-- 3. SENARAI STAF -->
@@ -4263,6 +4304,7 @@ function coTab(id){
   if (id === 'sec-kursus' && STATE.coPin) loadCoKursus();
   if (id === 'sec-rk' && STATE.coPin){ rkcMuat(); if (RKC.tab === 'dash') rkcMuatDash(); }
   if (id === 'sec-liaison' && STATE.coPin) loadCoLiaison();
+  if (id === 'sec-tetapan' && STATE.coPin) tpMuat();
   document.querySelectorAll('.co-sec').forEach(x => x.classList.toggle('on', x.id === id));
   document.querySelectorAll('.co-nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
   const an = document.querySelector(`.co-nav a[href="#${id}"]`), g = an ? an.dataset.g : 'dash';
@@ -4270,6 +4312,144 @@ function coTab(id){
   document.querySelectorAll('.co-bot button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
   window.scrollTo({ top:0, behavior:'smooth' });
 }
+// ===================== TETAPAN HOSPITAL (koordinator UKI) =====================
+const TP = { kat:null, nilai:null, kap:{} };
+const TP_G = [
+  ['identiti','🏥 Identiti hospital','Nama dan maklumat yang dipaparkan pada halaman depan, app dan mesej.'],
+  ['modul','🧩 Modul pilihan','Hidupkan atau matikan modul untuk hospital anda. Modul teras (EPSA, dashboard pematuhan, laporan EPSA, peringatan WhatsApp) sentiasa aktif.'],
+  ['orientasi','🗓️ Orientasi staf baru','Hari, had bilangan staf, slot masa dan peraturan ujian pada hari orientasi.'],
+  ['pautan','🔗 Pautan','Semua pilihan. Biarkan kosong jika tidak digunakan.'],
+  ['lanjutan','⚙️ Lanjutan','Biasanya tidak perlu diubah. Tukar hanya jika anda faham fungsinya.']
+];
+const TP_HARI = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'], TP_URUT = [1,2,3,4,5,6,0];
+const TP_PRESET = { teras:[], orientasi:['MODUL_ORIENTASI'], penuh:['MODUL_ORIENTASI','MODUL_KURSUS','MODUL_LAPORAN_KURSUS','MODUL_IPCGO','MODUL_LENCANA','MODUL_ARKED','MODUL_MAKLUM_BALAS'] };
+function tpKatKunci(k){ return (TP.kat || []).filter(m => m.k === k)[0]; }
+function tpSwitch(m, on){
+  return `<div class="tp-sw" data-sw="${m.k}"><div class="tp-sw-t"><b>${esc(m.t)}</b><small>${esc(m.b || '')}</small></div><span class="tp-ya${on ? ' on' : ''}">${on ? 'YA' : 'TIDAK'}</span><label class="tp-tog"><input type="checkbox" data-k="${m.k}" ${on ? 'checked' : ''} aria-label="${esc(m.t)}"><i></i></label></div>`;
+}
+function tpField(m, v){
+  const l = `<label class="tp-l" for="tp_${m.k}">${esc(m.t)}</label>`, b = m.b ? `<span class="tp-b">${esc(m.b)}</span>` : '';
+  const val = esc(v || '');
+  if (m.j === 'yn') return `<div class="tp-f">${tpSwitch(m, String(v).toUpperCase() !== 'TIDAK')}</div>`;
+  if (m.j === 'int') return `<div class="tp-f">${l}<input type="number" inputmode="numeric" id="tp_${m.k}" data-k="${m.k}" min="${m.min}" max="${m.max}" value="${val}">${b}</div>`;
+  if (m.j === 'teks_panjang') return `<div class="tp-f">${l}<textarea id="tp_${m.k}" data-k="${m.k}" maxlength="${m.maks || 3000}">${val}</textarea>${b}</div>`;
+  if (m.j === 'rahsia') return `<div class="tp-f">${l}<input type="password" autocomplete="new-password" id="tp_${m.k}" data-k="${m.k}" placeholder="${v ? 'Sudah ditetapkan — isi hanya untuk menukar' : 'Belum ditetapkan'}">${b}</div>`;
+  if (m.j === 'hari') return `<div class="tp-f"><label class="tp-l">${esc(m.t)}</label><div class="tp-hari" id="tpHari">${TP_URUT.map(i => `<label><input type="checkbox" data-hari="${i}" ${(',' + v + ',').indexOf(',' + i + ',') >= 0 ? 'checked' : ''}><span>${TP_HARI[i]}</span></label>`).join('')}</div>${b}</div>`;
+  if (m.j === 'hari_kap') return `<div class="tp-f"><label class="tp-l">${esc(m.t)}</label><div class="tp-kap" id="tpKap"></div>${b}</div>`;
+  if (m.j === 'slot') return `<div class="tp-f"><label class="tp-l">${esc(m.t)}</label><div id="tpSlot"></div><button type="button" class="btn btn-ghost btn-sm" id="tpSlotTambah">+ Tambah slot</button>${b}</div>`;
+  const maxl = m.maks || 200;
+  return `<div class="tp-f">${l}<input type="text" id="tp_${m.k}" data-k="${m.k}" maxlength="${maxl}" value="${val}" autocomplete="off" spellcheck="false">${b}</div>`;
+}
+function tpKapParse(txt){
+  const o = {}; String(txt || '').split(/[,;]/).forEach(p => { const m = p.trim().match(/^([A-Za-z]+)\s*=\s*(\d+)$/); if (!m) return; const i = TP_HARI.findIndex(h => h.toLowerCase() === m[1].toLowerCase()); if (i >= 0) o[i] = m[2]; });
+  return o;
+}
+function tpHariDipilih(){ return [...document.querySelectorAll('#tpHari input:checked')].map(x => Number(x.dataset.hari)); }
+function tpKapLukis(){
+  const el = $('tpKap'); if (!el) return;
+  el.querySelectorAll('input[data-kh]').forEach(x => { TP.kap[x.dataset.kh] = x.value; });
+  const lalai = ($('tp_ORIENTASI_KAPASITI') || {}).value || '';
+  const hari = TP_URUT.filter(i => tpHariDipilih().indexOf(i) >= 0);
+  el.innerHTML = hari.length ? hari.map(i => `<div><label for="tpk${i}">${TP_HARI[i]}</label><input type="number" inputmode="numeric" id="tpk${i}" data-kh="${i}" min="1" max="500" value="${esc(TP.kap[i] || '')}" placeholder="${esc(lalai || 'lalai')}"></div>`).join('') : '<span class="tp-b">Pilih hari orientasi dahulu.</span>';
+}
+function tpSlotBaris(v){
+  const [a, b] = String(v || '').split('-');
+  return `<div class="tp-slot"><input type="time" value="${esc(a || '')}" aria-label="Mula"> <span>hingga</span> <input type="time" value="${esc(b || '')}" aria-label="Tamat"> <button type="button" class="btn btn-ghost btn-sm" data-slotpadam aria-label="Buang slot">✕</button></div>`;
+}
+function tpIkat(){
+  const body = $('tpBody');
+  body.querySelectorAll('.tp-sw input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => { tpSuisKemas(); tpUbah(); }));
+  body.querySelectorAll('input:not([type=checkbox]), textarea').forEach(x => x.addEventListener('input', tpUbah));
+  body.querySelectorAll('#tpHari input').forEach(x => x.addEventListener('change', () => { tpKapLukis(); tpUbah(); }));
+  const lalai = $('tp_ORIENTASI_KAPASITI'); if (lalai) lalai.addEventListener('input', () => { tpKapLukis(); });
+  const tb = $('tpSlotTambah'); if (tb) tb.addEventListener('click', () => { $('tpSlot').insertAdjacentHTML('beforeend', tpSlotBaris('')); tpUbah(); });
+  const sl = $('tpSlot'); if (sl) sl.addEventListener('click', e => { const b = e.target.closest('[data-slotpadam]'); if (!b) return; b.parentNode.remove(); tpUbah(); });
+  body.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    const on = TP_PRESET[b.dataset.preset] || [];
+    Object.keys(TP_PRESET.penuh.reduce((o, k) => (o[k] = 1, o), {})).forEach(k => { const cb = body.querySelector(`input[data-k="${k}"]`); if (cb) cb.checked = on.indexOf(k) >= 0; });
+    tpSuisKemas(); tpUbah();
+  }));
+}
+function tpSuisKemas(){
+  const body = $('tpBody');
+  body.querySelectorAll('.tp-sw').forEach(w => { const cb = w.querySelector('input'), y = w.querySelector('.tp-ya'); y.textContent = cb.checked ? 'YA' : 'TIDAK'; y.classList.toggle('on', cb.checked); });
+  const on = k => { const c = body.querySelector(`input[data-k="${k}"]`); return !c || c.checked; };
+  [['MODUL_LAPORAN_KURSUS', on('MODUL_KURSUS')], ['MODUL_LENCANA', on('MODUL_IPCGO')]].forEach(([k, ok]) => { const w = body.querySelector(`.tp-sw[data-sw="${k}"]`); if (w) w.classList.toggle('dis', !ok); });
+}
+function tpUbah(){ const b = $('tpBar'); if (b) b.style.display = 'flex'; msg('tpMsg', ''); }
+async function tpMuat(){
+  const body = $('tpBody'); body.innerHTML = '<span class="spinner dark"></span>'; $('tpBar').style.display = 'none';
+  let d; try { d = await apiPost({ type:'coord_tetapan_baca', pin: STATE.coPin }); } catch(e){}
+  if (!d || !d.ok){ body.innerHTML = '<p class="muted-note">' + esc((d && d.error) || 'Gagal muat tetapan. Pastikan Tetapan_App.gs sudah dipasang dan app telah di-deploy semula (New version).') + '</p>'; return; }
+  TP.kat = d.katalog; TP.nilai = d.nilai; TP.kap = tpKapParse(d.nilai.ORIENTASI_KAPASITI_HARI);
+  let h = '';
+  TP_G.forEach(([g, tajuk, sub]) => {
+    const items = d.katalog.filter(m => m.g === g); if (!items.length) return;
+    let isi = '';
+    if (g === 'modul') isi += `<div class="tp-pre"><button type="button" class="btn btn-ghost btn-sm" data-preset="teras">Teras sahaja</button><button type="button" class="btn btn-ghost btn-sm" data-preset="orientasi">Teras + Orientasi</button><button type="button" class="btn btn-ghost btn-sm" data-preset="penuh">Semua modul</button></div>`;
+    isi += items.map(m => tpField(m, d.nilai[m.k])).join('');
+    if (g === 'lanjutan') {
+      isi += `<div class="tp-f" style="border-top:1px solid #eef3f2;padding-top:14px"><label class="tp-l">Tukar kata laluan koordinator</label><input type="password" id="tpPin1" autocomplete="new-password" placeholder="Kata laluan baru (6 aksara ke atas, tanpa ruang)"><input type="password" id="tpPin2" autocomplete="new-password" placeholder="Taip semula kata laluan baru" style="margin-top:8px"><span class="tp-b">Biarkan kosong jika tidak mahu tukar. Selepas tukar, gunakan kata laluan baru untuk log masuk seterusnya.</span></div>`;
+      h += `<details class="tp-card tp-det"><summary>${tajuk}</summary><p class="tp-sub">${sub}</p>${isi}</details>`;
+    } else {
+      h += `<div class="tp-card"><h4>${tajuk}</h4><p class="tp-sub">${sub}</p>${isi}</div>`;
+    }
+  });
+  body.innerHTML = h;
+  const sl = $('tpSlot'); if (sl) sl.innerHTML = String(d.nilai.ORIENTASI_SLOT || '').split(',').filter(Boolean).map(tpSlotBaris).join('');
+  tpKapLukis(); tpSuisKemas(); tpIkat();
+}
+function tpKumpul(){
+  const p = {}, body = $('tpBody');
+  TP.kat.forEach(m => {
+    if (m.j === 'hari') p[m.k] = tpHariDipilih();
+    else if (m.j === 'hari_kap'){
+      tpKapLukis(); const h = tpHariDipilih();
+      p[m.k] = TP_URUT.filter(i => h.indexOf(i) >= 0 && String(TP.kap[i] || '').trim()).map(i => TP_HARI[i] + '=' + String(TP.kap[i]).trim()).join(', ');
+    }
+    else if (m.j === 'slot') p[m.k] = [...document.querySelectorAll('#tpSlot .tp-slot')].map(r => { const t = r.querySelectorAll('input'); return (t[0].value || '') + '-' + (t[1].value || ''); });
+    else if (m.j === 'rahsia'){ const x = body.querySelector(`[data-k="${m.k}"]`); if (x && x.value.trim()) p[m.k] = x.value.trim(); }
+    else if (m.j === 'yn'){ const x = body.querySelector(`input[data-k="${m.k}"]`); p[m.k] = x && x.checked ? 'YA' : 'TIDAK'; }
+    else { const x = body.querySelector(`[data-k="${m.k}"]`); if (x) p[m.k] = x.value; }
+  });
+  return p;
+}
+async function tpSimpan(){
+  const btn = $('tpSimpan'); let pinBaru = '';
+  const p1 = ($('tpPin1') || {}).value || '', p2 = ($('tpPin2') || {}).value || '';
+  if (p1 || p2){
+    if (p1 !== p2) return msg('tpMsg', 'Kata laluan baru tidak sama. Taip semula di kedua-dua ruang.', 'err');
+    if (p1.length < 6 || /\s/.test(p1)) return msg('tpMsg', 'Kata laluan baru mesti 6 aksara ke atas dan tanpa ruang.', 'err');
+    pinBaru = p1;
+  }
+  const hari = tpHariDipilih(); if (!hari.length) return msg('tpMsg', 'Pilih sekurang-kurangnya satu hari orientasi.', 'err');
+  if (!document.querySelectorAll('#tpSlot .tp-slot').length) return msg('tpMsg', 'Tambah sekurang-kurangnya satu slot masa.', 'err');
+  busy(btn, true, 'Menyimpan…');
+  try {
+    const r = await apiPost({ type:'coord_tetapan_simpan', pin: STATE.coPin, perubahan: tpKumpul(), pinBaru });
+    if (!r.ok){ msg('tpMsg', '⚠ ' + esc(r.error || 'Gagal simpan.'), 'err'); return; }
+    if (r.pinBaru) STATE.coPin = pinBaru;
+    if (r.config && r.config.ok){ STATE.config = r.config; try { ls('ipcConfig', JSON.stringify(r.config)); aplikasiIdentiti(r.config.hospital || {}); suisTerap(r.config.suis); } catch(e){} }
+    toast(r.ditukar ? '✓ ' + r.ditukar + ' tetapan disimpan' : 'Tiada perubahan untuk disimpan');
+    await tpMuat(); msg('tpMsg', '');
+    if ($('tpLog').innerHTML) tpLog();
+  } catch(e){ msg('tpMsg', '⚠ Tidak dapat sambung ke pelayan. Cuba lagi.', 'err'); }
+  finally { busy(btn, false); }
+}
+async function tpLog(){
+  const el = $('tpLog'); el.innerHTML = '<span class="spinner dark"></span>';
+  let d; try { d = await apiPost({ type:'coord_tetapan_log', pin: STATE.coPin }); } catch(e){}
+  if (!d || !d.ok){ el.innerHTML = '<p class="muted-note">Gagal muat sejarah.</p>'; return; }
+  if (!d.log.length){ el.innerHTML = '<p class="muted-note">Belum ada perubahan direkod.</p>'; return; }
+  const nama = k => { const m = tpKatKunci(k); return m ? m.t : k; };
+  el.innerHTML = '<table class="tp-log"><tr><th>Masa</th><th>Tetapan</th><th>Lama</th><th>Baru</th></tr>' + d.log.map(x => `<tr><td>${esc(x.masa)}</td><td>${esc(nama(x.kunci))}</td><td>${esc(x.lama || '—')}</td><td>${esc(x.baru || '—')}</td></tr>`).join('') + '</table>';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  $('tpSimpan').addEventListener('click', tpSimpan);
+  $('tpBatal').addEventListener('click', () => tpMuat());
+  $('tpLogBtn').addEventListener('click', tpLog);
+});
+
 function tutupKoordinator(){
   document.body.classList.remove('co-mode', 'co-li', 'co-uki'); CO.cache = {}; STATE.coJab = ''; $('fJaw').value = ''; $('fQ').value = '';
   if (STATE.profil) return go('v-dash');
