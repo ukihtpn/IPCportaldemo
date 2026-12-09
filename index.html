@@ -1622,8 +1622,9 @@ document.addEventListener('DOMContentLoaded', function(){
   .rk-fasa span.on{ background:#ffd23f; color:#2a1d00; } .rk-fasa span.ok{ background:rgba(61,220,151,.18); color:#8ff0c4; }
   .rk-pact{ display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; }
   .rk-pact .rk-b.o{ background:transparent; color:#fff; border-color:rgba(255,255,255,.35); }
-  .dev-credit{ position:fixed; left:0; right:0; bottom:0; z-index:960; text-align:center; font-size:10px; letter-spacing:.4px; line-height:1; padding:0 8px 6px; color:rgba(15,47,92,.5); text-shadow:0 0 3px rgba(255,255,255,.55); pointer-events:none; user-select:none; -webkit-user-select:none; }
-  body:has(#screen-auth:not(.hidden)) .dev-credit{ color:rgba(255,255,255,.45); text-shadow:none; }
+  .dev-credit{ position:fixed; left:0; right:0; bottom:0; z-index:960; text-align:center; font-size:10px; letter-spacing:.4px; line-height:1; padding:0 8px 6px; color:rgba(15,47,92,.34); text-shadow:0 0 3px rgba(255,255,255,.55); pointer-events:none; user-select:none; -webkit-user-select:none; }
+  body:has(#screen-auth:not(.hidden)) .dev-credit{ color:rgba(255,255,255,.36); text-shadow:none; }
+  body:has(#screen-intro:not(.fade-out)) .dev-credit{ display:none; }
   body{ padding-bottom:32px; } .splash{ padding-bottom:38px; }
   @media print{ .dev-credit{ display:none; } }
   .or-hari{ margin-top:12px; padding-top:10px; border-top:1px dashed #cfe3f5; }
@@ -1724,6 +1725,56 @@ document.addEventListener('DOMContentLoaded', function(){
 .fd-prev{ margin-top:12px; max-width:200px; }
 .ri-fd{ display:inline-block; margin:0 10px 8px; font-size:11px; font-weight:800; color:#fff; background:var(--c,#1576d1); border-radius:10px; padding:2px 9px; }
 </style>
+<style id="css-tentang">
+/* ---- Halaman depan: maklumat pembangun + butang Tentang Portal ---- */
+.in-info{ position:absolute; z-index:3; left:4.6%; top:67%; max-width:min(520px,46vw); }
+.in-about{ font-family:inherit; font-weight:800; font-size:13px; letter-spacing:.3px; color:#0f2f5c; background:rgba(255,255,255,.72); border:1.5px solid rgba(21,118,209,.35); border-radius:22px; padding:8px 16px; cursor:pointer; backdrop-filter:blur(6px); box-shadow:0 4px 14px rgba(11,60,120,.12); transition:transform .12s, background .15s; }
+.in-about:hover{ background:#fff; transform:translateY(-1px); }
+.in-dev{ margin:12px 0 0; font-size:11.5px; line-height:1.55; color:rgba(15,47,92,.78); }
+.in-dev b{ color:#0f2f5c; font-weight:800; }
+.in-dev span{ display:block; }
+.in-dev .n{ font-weight:800; color:#0f2f5c; letter-spacing:.2px; font-size:12.5px; }
+.in-dev .u{ margin-top:2px; font-size:11px; letter-spacing:.6px; text-transform:uppercase; color:rgba(15,47,92,.7); }
+.intro.phone .in-info, .intro.mid .in-info{ left:0; right:0; top:auto; bottom:calc(env(safe-area-inset-bottom,0px) + 24px); max-width:none; text-align:center; padding:0 76px; }
+.intro.phone .in-dev, .intro.mid .in-dev{ font-size:10.5px; margin-top:8px; }
+.intro.phone .st-enter-m{ bottom:calc(env(safe-area-inset-bottom,0px) + 19vh); }
+/* ---- Tentang Portal ---- */
+#mTentang{ z-index:1300; align-items:center; }
+#mTentang .sheet{ max-width:760px; padding:0; border-radius:20px; overflow-y:auto; max-height:94vh; background:#f3f8fd; }
+.tt-head{ position:relative; background:linear-gradient(135deg,#0b3d78,#1576d1 70%,#2fb5a8); color:#fff; padding:26px 24px 22px; border-radius:20px 20px 0 0; }
+.tt-head .ey{ margin:0 0 6px; font-size:11px; letter-spacing:1.6px; font-weight:800; color:#8fe8da; text-transform:uppercase; }
+.tt-head h2{ margin:0; font-size:24px; line-height:1.15; font-weight:900; letter-spacing:.2px; }
+.tt-head p{ margin:10px 0 0; font-size:14px; line-height:1.55; opacity:.94; max-width:60ch; }
+.tt-x{ position:absolute; right:12px; top:12px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(255,255,255,.2); color:#fff; font-size:16px; cursor:pointer; }
+.tt-body{ padding:18px 20px 22px; }
+.tt-h{ margin:20px 0 10px; font-size:11px; letter-spacing:1.3px; font-weight:900; color:#0f2f5c; text-transform:uppercase; }
+.tt-h:first-child{ margin-top:2px; }
+.tt-box{ background:#fff; border:1.5px solid #d6e8f8; border-radius:14px; padding:14px 16px; font-size:14px; line-height:1.6; color:#2b3a4c; }
+.tt-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:10px; }
+.tt-card{ background:#fff; border:1.5px solid #d6e8f8; border-radius:14px; padding:12px 14px; display:flex; gap:11px; align-items:flex-start; }
+.tt-ic{ flex:0 0 38px; height:38px; border-radius:11px; background:linear-gradient(145deg,#e3f1ff,#cfe8ff); display:flex; align-items:center; justify-content:center; font-size:19px; }
+.tt-card b{ display:block; font-size:13.5px; color:#0f2f5c; margin-bottom:2px; }
+.tt-card span.d{ font-size:12.5px; line-height:1.5; color:#51627a; }
+.tt-steps{ display:grid; gap:8px; }
+.tt-step{ display:flex; gap:12px; align-items:center; background:#fff; border:1.5px solid #e1ecf7; border-radius:12px; padding:11px 14px; font-size:14px; color:#2b3a4c; }
+.tt-n{ flex:0 0 26px; height:26px; border-radius:50%; background:#0f3f7a; color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; }
+.tt-roles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.tt-role{ background:#fff; border-radius:14px; padding:12px 14px; border:1.5px solid #e1ecf7; border-top:4px solid var(--c); }
+.tt-role b{ display:block; font-size:13.5px; color:#0f2f5c; margin-bottom:4px; }
+.tt-role span{ font-size:12.5px; line-height:1.5; color:#51627a; display:block; }
+.tt-info{ background:#eef6ff; border:1.5px solid #b9d7f5; border-radius:16px; padding:16px 18px; }
+.tt-info .row{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.tt-info .k{ font-size:10.5px; letter-spacing:1px; font-weight:800; color:#5a7088; text-transform:uppercase; margin-bottom:3px; }
+.tt-info .v{ font-size:15px; font-weight:800; color:#0f2f5c; line-height:1.35; }
+.tt-info .yr{ background:#0f3f7a; color:#fff; font-size:11px; font-weight:800; border-radius:12px; padding:3px 11px; }
+.tt-info hr{ border:none; border-top:1px solid #c9ddf1; margin:13px 0; }
+.tt-info .cols{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:560px){ .tt-info .cols{ grid-template-columns:1fr; } .tt-head h2{ font-size:20px; } }
+.tt-priv{ background:#effaf4; border:1.5px solid #bfe8d1; color:#1d5b3d; }
+.tt-one{ background:#fff8e8; border-color:#f3d9a0; color:#6b4a0c; }
+.tt-contact{ text-align:center; background:#fff; border:1.5px solid #d6e8f8; border-radius:14px; padding:13px; font-size:13px; color:#51627a; }
+.tt-contact b{ display:block; color:#0f2f5c; margin-top:2px; }
+</style>
 </head>
 <body>
 <div class="lang-sw" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" class="on">BM</button><button type="button" data-lang="en">EN</button></div>
@@ -1742,6 +1793,9 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
   <div class="st-mtitle"><b>IPC TRAINING <span>HTPN</span></b><small>Pusat Latihan Pencegahan &amp; Kawalan Infeksi</small></div>
   <button class="st-enter st-enter-m" id="btnIntroM">MASUK <span aria-hidden="true">→</span></button>
+  <div class="in-info" id="inInfo">
+    <p class="in-dev" data-nobrand data-noi18n><span class="n">Dr Siti Saihah Selamat &nbsp;·&nbsp; Dr Aneesa Tharek</span><span class="u">Unit Kawalan Infeksi HTPN</span></p>
+  </div>
 </div>
 
 <!-- ============ SPLASH 2: LOG MASUK ============ -->
@@ -1823,6 +1877,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   </div>
   <p class="co-link-wrap"><button class="linkish co-link" onclick="bukaKoordinator()">🔐 Log masuk Koordinator UKI / Liaison Jabatan</button></p>
+  <p class="co-link-wrap" style="margin-top:8px"><button class="linkish" type="button" id="btnTentang2">ℹ️ Tentang portal ini</button></p>
 </div>
 
 <!-- ============ APP ============ -->
@@ -2354,6 +2409,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="footer-links">
       <a id="lnkEpsaDash" class="hidden" target="_blank" rel="noopener">📊 EPSA Dashboard</a>
       <a href="tel:1153">☎️ UKI ext. 1153</a>
+      <button type="button" id="btnTentang3">ℹ️ Tentang Portal</button>
       <button class="fb-btn" id="bFeedback" onclick="bukaMaklumBalas()">💬 Maklum Balas</button>
     </div>
   </div>
@@ -2448,6 +2504,71 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
 </div>
 
+<div class="dev-credit" id="devCredit" data-nobrand data-noi18n>· saihah.aneesa // ipchtpn.2026 ·</div>
+
+<div class="modal hidden" id="mTentang" onclick="if(event.target===this)tutupTentang()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ttTajuk">
+    <div class="tt-head" data-noi18n>
+      <button class="tt-x" type="button" onclick="tutupTentang()" aria-label="Tutup">✕</button>
+      <p class="ey" data-en="Infection Prevention &amp; Control Unit · HTPN">Unit Kawalan Infeksi · HTPN</p>
+      <h2 id="ttTajuk" data-en="About This Portal">Tentang Portal Ini</h2>
+      <p data-en="One stop centre for hospital staff infection control training. Complete mandatory training, test your knowledge, collect badges and download e-certificates, from your phone or computer.">Pusat sehenti untuk latihan kawalan infeksi staf hospital. Siapkan latihan wajib, uji pengetahuan, kumpul lencana dan muat turun e-sijil, terus dari telefon atau komputer.</p>
+    </div>
+    <div class="tt-body" data-noi18n>
+      <p class="tt-h" data-en="🎯 Purpose">🎯 Tujuan portal</p>
+      <div class="tt-box" data-en="Helps every staff member complete infection control training easily, and helps the Infection Prevention &amp; Control Unit (IPCU) track compliance in every department without manual records.">Membantu setiap staf menyiapkan latihan kawalan infeksi dengan mudah, dan membantu Unit Kawalan Infeksi (UKI) memantau pematuhan setiap jabatan tanpa rekod manual.</div>
+      <div class="tt-box tt-one" style="margin-top:10px" data-en="<b>One stop centre from 2027.</b> This portal tracks all IPC courses you have attended: attendance and e-certificates are saved here, together with your EPSA module completion.">
+        <b>Pusat sehenti mulai 2027.</b> Portal ini menjejak semua kursus IPC yang telah anda hadiri: kehadiran dan e-sijil disimpan di sini, bersama status penyiapan modul EPSA anda.</div>
+
+      <p class="tt-h" data-en="🧩 What is in the portal">🧩 Apa yang ada dalam portal</p>
+      <div class="tt-grid">
+        <div class="tt-card"><div class="tt-ic">📘</div><div><b data-en="Mandatory EPSA modules">Modul EPSA wajib</b><span class="d" data-en="Record Modules 1 and 2, upload certificates and check your own status.">Rekod Modul 1 dan 2, muat naik sijil dan semak status sendiri.</span></div></div>
+        <div class="tt-card" data-modul="kursus"><div class="tt-ic">🎓</div><div><b data-en="IPC courses">Kursus IPC</b><span class="d" data-en="Attendance, pre/post-test and e-certificates, kept as your course record.">Kehadiran, pre/post-test dan e-sijil, disimpan sebagai rekod kursus anda.</span></div></div>
+        <div class="tt-card" data-modul="orientasi"><div class="tt-ic">🗓️</div><div><b data-en="Orientation">Orientasi</b><span class="d" data-en="New staff book an infection control orientation slot.">Staf baharu menempah slot orientasi kawalan infeksi.</span></div></div>
+        <div class="tt-card" data-modul="ipcgo"><div class="tt-ic">🎮</div><div><b>IPC GO!</b><span class="d" data-en="Scenario-based game challenges and training badges.">Cabaran permainan berasaskan senario dan lencana latihan.</span></div></div>
+        <div class="tt-card"><div class="tt-ic">📚</div><div><b data-en="Reference materials">Bahan Rujukan</b><span class="d" data-en="Slides, posters and videos, organised by theme.">Slaid, poster dan video, disusun mengikut tema.</span></div></div>
+        <div class="tt-card" data-modul="arked"><div class="tt-ic">🕹️</div><div><b data-en="Arcade Zone">Zon Arked</b><span class="d" data-en="Free-play games and a monthly leaderboard.">Permainan bebas dan papan juara bulanan.</span></div></div>
+      </div>
+
+      <p class="tt-h" data-en="👥 Who uses what">👥 Siapa guna apa</p>
+      <div class="tt-roles">
+        <div class="tt-role" style="--c:#1576d1"><b data-en="Staff">Staf</b><span data-en="Complete your own training, collect badges, download e-certificates and open reference materials.">Siapkan latihan sendiri, kumpul lencana, muat turun e-sijil dan buka bahan rujukan.</span></div>
+        <div class="tt-role" style="--c:#0b8a63"><b data-en="Department liaison">Liaison jabatan</b><span data-en="Track your department staff progress and send WhatsApp reminders.">Pantau kemajuan staf jabatan sendiri dan hantar peringatan WhatsApp.</span></div>
+        <div class="tt-role" style="--c:#e67e22"><b data-en="IPCU coordinator">Koordinator UKI</b><span data-en="Manage staff, training, reports and settings for the whole hospital.">Urus staf, latihan, laporan dan tetapan untuk seluruh hospital.</span></div>
+      </div>
+
+      <p class="tt-h" data-en="📋 How to use (staff)">📋 Cara penggunaan (staf)</p>
+      <div class="tt-steps">
+        <div class="tt-step"><span class="tt-n">1</span><span data-en="Tap <b>ENTER</b>, choose your status (existing, new or attachment staff) and your category.">Tekan <b>MASUK</b>, pilih status (staf sedia ada, baru atau attachment) dan kategori anda.</span></div>
+        <div class="tt-step"><span class="tt-n">2</span><span data-en="Type your <b>full name as in your IC</b> and the <b>last 4 digits of your IC number</b>.">Tulis <b>nama penuh seperti dalam IC</b> dan <b>4 digit akhir No. K/P</b>.</span></div>
+        <div class="tt-step"><span class="tt-n">3</span><span data-en="Complete your profile, then finish the mandatory training shown on your dashboard.">Lengkapkan profil, kemudian siapkan latihan wajib yang dipaparkan di dashboard.</span></div>
+        <div class="tt-step"><span class="tt-n">4</span><span data-en="Play IPC GO! for badges and download your e-certificates when needed.">Main IPC GO! untuk lencana dan muat turun e-sijil bila perlu.</span></div>
+      </div>
+
+      <p class="tt-h" data-en="🔒 Your data">🔒 Data anda</p>
+      <div class="tt-box tt-priv" data-en="Training records are stored in the hospital's own database. Only the IPCU, and the liaison of each department, can see the staff list.">Rekod latihan disimpan dalam pangkalan data hospital sendiri. Hanya UKI, dan liaison bagi jabatan masing-masing, boleh melihat senarai staf.</div>
+
+      <p class="tt-h" data-en="🏷️ About the app">🏷️ Maklumat aplikasi</p>
+      <div class="tt-info">
+        <div class="row"><div><div class="k" data-en="Application">Aplikasi</div><div class="v" data-en="IPC Training Portal">Portal Latihan IPC</div></div><span class="yr">2026</span></div>
+        <hr>
+        <div class="cols">
+          <div data-nobrand><div class="k" data-en="Developed by">Dibangunkan oleh</div><div class="v">Dr Siti Saihah Selamat<br>Dr Aneesa Tharek<br><span style="font-weight:600;color:#33506f;font-size:13.5px" data-en="Infection Prevention &amp; Control Unit, HTPN">Unit Kawalan Infeksi HTPN</span></div></div>
+          <div><div class="k" data-en="Facility">Fasiliti</div><div class="v">Hospital Tengku Permaisuri Norashikin, Kajang</div></div>
+        </div>
+        <hr>
+        <div class="cols">
+          <div><div class="k" data-en="Developed">Tarikh dibangunkan</div><div class="v" data-en="October 2026">Oktober 2026</div></div>
+          <div><div class="k" data-en="Data owner">Pemilik data</div><div class="v" data-en="The hospital's Infection Prevention &amp; Control Unit">Unit Kawalan Infeksi hospital</div></div>
+        </div>
+      </div>
+
+      <div class="tt-contact" style="margin-top:16px"><span data-en="For enquiries or technical issues, contact the Infection Prevention &amp; Control Unit">Untuk pertanyaan atau isu teknikal, hubungi Unit Kawalan Infeksi</span>
+        <b>UKI HTPN · ext. 1153</b></div>
+    </div>
+  </div>
+</div>
+
 <div class="modal hidden" id="mKursus">
   <div class="sheet">
     <button class="x" onclick="tutupKursus()" aria-label="Tutup">✕</button>
@@ -2511,11 +2632,23 @@ document.addEventListener('DOMContentLoaded', function(){
 <div class="modal hidden rk" id="mRk" onclick="if(event.target===this)tutupRkModal()"><div class="sheet"><button class="x" type="button" onclick="tutupRkModal()" aria-label="Tutup">✕</button><div id="mRkBody"></div></div></div>
 <div class="modal hidden rk" id="mRkSah" onclick="if(event.target===this)this.classList.add('hidden')"><div class="sheet"><button class="x" type="button" onclick="$('mRkSah').classList.add('hidden')" aria-label="Tutup">✕</button><div id="rkSahBody"></div></div></div>
 <div class="rk-proj hidden rk" id="rkProj" role="dialog" aria-label="Mod Projektor"></div>
-<div class="dev-credit" id="devCredit" data-nobrand data-noi18n>· saihah.aneesa // ipchtpn.2026 ·</div>
 <div class="ortest hidden" id="orTest" role="dialog" aria-modal="true"><div class="ortest-box" id="orTBox"></div></div>
 <script>
 // ===================== KONFIGURASI =====================
-const API = 'https://script.google.com/macros/s/AKfycbywB2c2X9LVt8RkbBEvW8LsK2CJYZXnR4PCyXS95tz781vwAP2n7VcOq84NYXQU2v5aHA/exec';
+/* Alamat pelayan (Apps Script web app) hospital. Satu laman web untuk banyak hospital: alamat diterima melalui pautan ?api=URL_/exec,
+   disimpan dalam pelayar, dan kekal walaupun pautan dibuka tanpa ?api=. Tanpa keduanya, guna alamat HTPN (asal). */
+const API_DEFAULT = 'https://script.google.com/macros/s/AKfycbywB2c2X9LVt8RkbBEvW8LsK2CJYZXnR4PCyXS95tz781vwAP2n7VcOq84NYXQU2v5aHA/exec';
+const API = (function(){
+  const OK = /^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/;
+  let url = API_DEFAULT, simpan = '', baru = '';
+  try { simpan = localStorage.getItem('ipcApi') || ''; } catch(e){}
+  try { const p = new URLSearchParams(location.search).get('api'); if (p && OK.test(p)) baru = p; } catch(e){}
+  if (baru){
+    url = baru;
+    if (baru !== simpan){ try { Object.keys(localStorage).filter(k => /^ipc/.test(k) && k !== 'ipcLang').forEach(k => localStorage.removeItem(k)); localStorage.setItem('ipcApi', baru); } catch(e){} }
+  } else if (simpan && OK.test(simpan)) url = simpan;
+  return url;
+})();
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAX_MB = 8;
@@ -4626,6 +4759,25 @@ function tpImejIkat(){
     } catch(e){ msg('tpImMsg', '⚠ Gagal menjana pratonton.', 'err'); }
   });
 }
+
+/* ---- Tentang Portal ---- */
+function bukaTentang(){
+  const m = $('mTentang');
+  m.querySelectorAll('[data-en]').forEach(el => {
+    if (el.dataset.ms === undefined) el.dataset.ms = el.innerHTML;
+    let h = LANG === 'en' ? el.dataset.en : el.dataset.ms;
+    if (!el.closest('[data-nobrand]')) h = B(h);
+    el.innerHTML = h;
+  });
+  m.querySelectorAll('.tt-body *:not([data-en]), .tt-head *:not([data-en])').forEach(el => { if (el.children.length === 0 && el.closest('[data-nobrand]') === null && el.dataset.bs === undefined && !el.closest('[data-en]') && el.textContent.trim()) { el.dataset.bs = '1'; el.textContent = B(el.textContent); } });
+  m.querySelectorAll('[data-modul]').forEach(c => { const k = c.dataset.modul; c.style.display = (typeof SUIS === 'object' && SUIS[k] === false) ? 'none' : ''; });
+  m.classList.remove('hidden'); m.querySelector('.sheet').scrollTop = 0;
+}
+function tutupTentang(){ $('mTentang').classList.add('hidden'); }
+document.addEventListener('DOMContentLoaded', () => {
+  ['btnTentang2','btnTentang3'].forEach(id => { const b = $(id); if (b) b.addEventListener('click', e => { e.stopPropagation(); bukaTentang(); }); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mTentang').classList.contains('hidden')) tutupTentang(); });
+});
 
 function tutupKoordinator(){
   document.body.classList.remove('co-mode', 'co-li', 'co-uki'); CO.cache = {}; STATE.coJab = ''; $('fJaw').value = ''; $('fQ').value = '';
@@ -6983,7 +7135,7 @@ const I18N_EN = {
   'Datang ke Unit Kawalan Infeksi (UKI) untuk tuntut HADIAH MISTERI anda!':'Come to the Infection Control Unit (UKI) to claim your MYSTERY GIFT!',
   'Lencana diperoleh ✓':'Badge earned ✓', 'Belum selesai':'Not completed', '⚠ Gagal sambung ke pelayan.':'⚠ Failed to connect to the server.',
   'Menunggu pengesahan UKI':'Awaiting UKI confirmation', 'Jabatan belum ditetapkan':'Department not assigned yet',
-  '📊 EPSA Dashboard':'📊 EPSA Dashboard', '☎️ UKI ext. 1153':'☎️ UKI ext. 1153', '💬 Maklum Balas':'💬 Feedback',
+  '📊 EPSA Dashboard':'📊 EPSA Dashboard', '☎️ UKI ext. 1153':'☎️ UKI ext. 1153', '💬 Maklum Balas':'💬 Feedback', 'ℹ️ Tentang Portal':'ℹ️ About the Portal', 'ℹ️ Tentang portal ini':'ℹ️ About this portal',
   '👤 Maklumat Staf':'👤 Staff Details',
 
   // Kursus & maklum balas
