@@ -1630,7 +1630,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .rk-fasa span.on{ background:#ffd23f; color:#2a1d00; } .rk-fasa span.ok{ background:rgba(61,220,151,.18); color:#8ff0c4; }
   .rk-pact{ display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; }
   .rk-pact .rk-b.o{ background:transparent; color:#fff; border-color:rgba(255,255,255,.35); }
-  .dev-credit{ position:fixed; left:0; right:0; bottom:0; z-index:960; text-align:center; font-size:10px; letter-spacing:.4px; line-height:1; padding:0 8px 6px; color:rgba(15,47,92,.34); text-shadow:0 0 3px rgba(255,255,255,.55); pointer-events:none; user-select:none; -webkit-user-select:none; }
+  .dev-credit{ position:absolute; left:0; right:0; top:100vh; z-index:960; text-align:center; font-size:10px; letter-spacing:.4px; line-height:1; padding:0 8px 6px; color:rgba(15,47,92,.34); text-shadow:0 0 3px rgba(255,255,255,.55); pointer-events:none; user-select:none; -webkit-user-select:none; }
   body:has(#screen-auth:not(.hidden)) .dev-credit{ color:rgba(255,255,255,.36); text-shadow:none; }
   body:has(#screen-intro:not(.fade-out)) .dev-credit{ display:none; }
   body{ padding-bottom:32px; } .splash{ padding-bottom:38px; }
@@ -1738,13 +1738,14 @@ document.addEventListener('DOMContentLoaded', function(){
 .in-info{ position:absolute; z-index:3; left:4.6%; top:67%; max-width:min(520px,46vw); }
 .in-about{ font-family:inherit; font-weight:800; font-size:13px; letter-spacing:.3px; color:#0f2f5c; background:rgba(255,255,255,.72); border:1.5px solid rgba(21,118,209,.35); border-radius:22px; padding:8px 16px; cursor:pointer; backdrop-filter:blur(6px); box-shadow:0 4px 14px rgba(11,60,120,.12); transition:transform .12s, background .15s; }
 .in-about:hover{ background:#fff; transform:translateY(-1px); }
-.in-dev{ margin:12px 0 0; font-size:11.5px; line-height:1.55; color:rgba(15,47,92,.78); }
+.in-dev{ margin:10px 0 0; font-size:12.5px; line-height:1.55; color:rgba(15,47,92,.62); }
 .in-dev b{ color:#0f2f5c; font-weight:800; }
 .in-dev span{ display:block; }
-.in-dev .n{ font-weight:800; color:#0f2f5c; letter-spacing:.2px; font-size:12.5px; }
-.in-dev .u{ margin-top:2px; font-size:11px; letter-spacing:.6px; text-transform:uppercase; color:rgba(15,47,92,.7); }
+.in-dev .n{ font-weight:500; color:rgba(15,47,92,.66); letter-spacing:.2px; font-size:12.5px; }
+.in-dev .n i{font-style:normal;white-space:nowrap;display:inline-block}
+.in-dev .u{ margin-top:1px; font-size:12.5px; font-weight:500; letter-spacing:.2px; text-transform:none; color:rgba(15,47,92,.55); }
 .intro.phone .in-info, .intro.mid .in-info{ left:0; right:0; top:auto; bottom:calc(env(safe-area-inset-bottom,0px) + 24px); max-width:none; text-align:center; padding:0 76px; }
-.intro.phone .in-dev, .intro.mid .in-dev{ font-size:10.5px; margin-top:8px; }
+.intro.phone .in-dev, .intro.mid .in-dev{ font-size:11px; margin-top:8px; } .intro.phone .in-dev .n,.intro.phone .in-dev .u,.intro.mid .in-dev .n,.intro.mid .in-dev .u{ font-size:10.5px; }
 .intro.phone .st-enter-m{ bottom:calc(env(safe-area-inset-bottom,0px) + 19vh); }
 /* ---- Tentang Portal ---- */
 #mTentang{ z-index:1300; align-items:center; }
@@ -1802,7 +1803,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <div class="st-mtitle"><b>IPC TRAINING <span>HTPN</span></b><small>Pusat Latihan Pencegahan &amp; Kawalan Infeksi</small></div>
   <button class="st-enter st-enter-m" id="btnIntroM">MASUK <span aria-hidden="true">→</span></button>
   <div class="in-info" id="inInfo">
-    <p class="in-dev" data-nobrand data-noi18n><span class="n">Dr Siti Saihah Selamat &nbsp;·&nbsp; Dr Aneesa Tharek</span><span class="u">Unit Kawalan Infeksi HTPN</span></p>
+    <p class="in-dev" data-nobrand data-noi18n><span class="n"><i>© 2026&nbsp;·</i> <i>Dr Siti Saihah Selamat&nbsp;·</i> <i>Dr Aneesa Tharek</i></span><span class="u">IPC HTPN</span></p>
   </div>
 </div>
 
@@ -2514,6 +2515,8 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 
 <div class="dev-credit" id="devCredit" data-nobrand data-noi18n>· saihah.aneesa // ipchtpn.2026 ·</div>
+<script>(function(){var el=document.getElementById('devCredit');function pos(){try{el.style.top='0px';var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight);el.style.top=(h-el.offsetHeight-2)+'px'}catch(e){}}
+window.addEventListener('resize',pos);window.addEventListener('load',pos);setInterval(pos,800);pos();})();</script>
 
 <div class="modal hidden" id="mTentang" onclick="if(event.target===this)tutupTentang()">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ttTajuk">
