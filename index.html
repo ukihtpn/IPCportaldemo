@@ -1456,6 +1456,22 @@ document.addEventListener('DOMContentLoaded', function(){
   .za-game .za-art{height:120px;border-radius:14px;background:radial-gradient(circle at 70% 40%,rgba(244,63,94,.55),transparent 35%),radial-gradient(circle at 30% 65%,rgba(6,182,212,.6),transparent 30%),repeating-radial-gradient(circle at 50% 50%,rgba(56,189,248,.25) 0 2px,transparent 2px 26px),#020617;position:relative;overflow:hidden}
   .za-game .za-art i{position:absolute;border-radius:50%}
 
+
+  .kp{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 30%,#12386e 0%,#06132b 70%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Nunito',system-ui,sans-serif}
+  .kp.on{display:flex}
+  .kp h2{margin:0 0 6px;font:800 clamp(20px,3.2vw,34px) 'Baloo 2','Nunito',sans-serif;letter-spacing:.3px}
+  .kp .kp-s{margin:0 0 22px;color:#bcd6f5;font-size:clamp(14px,1.8vw,20px);font-weight:700}
+  .kp .kp-kod{font:800 clamp(64px,15vw,210px)/1 'Baloo 2','Nunito',monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-shadow:0 8px 40px rgba(80,160,255,.45);user-select:none}
+  .kp .kp-bar{width:min(560px,80vw);height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:26px 0 8px}
+  .kp .kp-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#38d6a0,#ffd24a);border-radius:99px;transition:width .25s linear}
+  .kp .kp-bar i.lw{background:linear-gradient(90deg,#ff7a59,#ffb84a)}
+  .kp .kp-b{color:#9fc0e8;font-weight:700;font-size:15px}
+  .kp .kp-x{position:absolute;top:14px;right:14px;display:flex;gap:8px}
+  .kp .kp-x button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 14px;font:700 14px 'Nunito',sans-serif;cursor:pointer}
+  .kp .kp-m{color:#ffb4a8;font-weight:700;margin-top:10px;min-height:20px}
+  .or-kod{display:flex;gap:8px;margin:6px 0 4px}
+  .or-kod input{flex:1;min-width:0;text-align:center;letter-spacing:.35em;font:800 22px 'Nunito',monospace;padding:10px 8px;border:2px solid #cfe0ee;border-radius:12px;background:#fff;color:#0f2f5c}
+  .or-kod input:focus{outline:none;border-color:#12939a}
   .za-hero{position:relative;border-radius:20px;overflow:hidden;margin-top:10px;box-shadow:0 12px 30px rgba(3,8,20,.35);background:#020617}
   .za-hero img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}
   .za-hero .zh-t{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;color:#fff;background:linear-gradient(transparent,rgba(2,6,23,.92))}
@@ -2401,6 +2417,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <!-- 5. ORIENTASI -->
         <section class="co-sec" id="sec-or">
           <h3 class="co-h">🗓️ Kalendar Orientasi</h3>
+          <p class="co-p" style="margin-bottom:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="bukaKodPapar()">📺 Papar Kod Hadir (projektor)</button> <span class="muted-note">Pada hari orientasi, paparkan kod ini di skrin. Staf menaip kod untuk tanda hadir.</span></p>
           <p class="co-p">Tekan tarikh untuk lihat slot, tekan slot untuk lihat nama staf. Koordinator boleh tutup atau buka semula slot / tarikh di sini.</p>
           <div class="co-or">
             <div class="cal">
@@ -2416,6 +2433,16 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>
     </section>
 
+    
+<div class="kp" id="kodPapar" role="dialog" aria-label="Kod hadir orientasi" data-noi18n>
+  <div class="kp-x"><button type="button" onclick="kodSkrinPenuh()">⛶ Skrin penuh</button><button type="button" onclick="tutupKodPapar()">✕ Tutup</button></div>
+  <h2>Kod Kehadiran Orientasi</h2>
+  <p class="kp-s">Buka portal → <b>Hari orientasi anda</b> → taip kod di bawah</p>
+  <div class="kp-kod" id="kpKod">······</div>
+  <div class="kp-bar"><i id="kpBar"></i></div>
+  <div class="kp-b" id="kpBaki">Kod bertukar setiap beberapa saat</div>
+  <div class="kp-m" id="kpMsg"></div>
+</div>
     <div class="footer-links">
       <a id="lnkEpsaDash" class="hidden" target="_blank" rel="noopener">📊 EPSA Dashboard</a>
       <a href="tel:1153">☎️ UKI ext. 1153</a>
@@ -7426,7 +7453,9 @@ function orPanelRender(){
   if (!s.dalamTempoh){ h += '<p class="muted-note">' + orT('Tempoh untuk melengkapkan ujian telah tamat. Sila hubungi UKI.', 'The period to complete the tests has ended. Please contact UKI.') + '</p>'; }
   else if (!s.hadir){
     h += s.hariIni
-      ? '<button class="btn btn-primary btn-block" onclick="orHadirKlik(this)">✅ ' + orT('Saya hadir', 'I am present') + '</button>'
+      ? (s.kodWajib
+          ? '<p class="muted-note" style="margin:0 0 4px">' + orT('Masukkan kod 6 digit yang dipaparkan pada skrin di bilik orientasi.', 'Enter the 6-digit code shown on the screen in the orientation room.') + '</p><div class="or-kod"><input id="orKod" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="••• •••" aria-label="Kod"></div><button class="btn btn-primary btn-block" onclick="orHadirKlik(this)">✅ ' + orT('Hantar kod & tanda hadir', 'Submit code & mark present') + '</button>'
+          : '<button class="btn btn-primary btn-block" onclick="orHadirKlik(this)">✅ ' + orT('Saya hadir', 'I am present') + '</button>')
       : '<p class="muted-note">' + orT('Kehadiran hanya boleh ditanda pada hari tempahan anda.', 'Attendance can only be marked on your booked day.') + '</p>';
   } else {
     h += '<div class="or-step ok">✅ ' + orT('Kehadiran direkod', 'Attendance recorded') + ' ' + esc(s.masaHadir) + (s.lewat ? ' · ' + orT('lewat', 'late') : '') + '</div>';
@@ -7445,10 +7474,51 @@ function orPanelRender(){
   }
   box.innerHTML = h;
 }
+
+/* ---------- Kod hadir orientasi (skrin koordinator) ---------- */
+const KP = { tamat:0, saat:30, tick:null, retry:null, on:false, lock:null };
+function kpFmt(k){ return String(k||'').replace(/^(\d{3})(\d{3})$/, '$1 $2'); }
+async function bukaKodPapar(){
+  if (!STATE.coPin){ toast('Sila log masuk sebagai koordinator dahulu.'); return; }
+  KP.on = true; if ($('kodPapar').parentNode !== document.body) document.body.appendChild($('kodPapar')); $('kodPapar').classList.add('on'); $('kpMsg').textContent = '';
+  try { if (navigator.wakeLock) KP.lock = await navigator.wakeLock.request('screen'); } catch(e){}
+  kpMuat();
+  clearInterval(KP.tick); KP.tick = setInterval(kpTick, 250);
+}
+function tutupKodPapar(){
+  KP.on = false; clearInterval(KP.tick); clearTimeout(KP.retry);
+  $('kodPapar').classList.remove('on'); $('kpKod').textContent = '······';
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){}
+  try { if (KP.lock){ KP.lock.release(); KP.lock = null; } } catch(e){}
+}
+function kodSkrinPenuh(){ try { const el = $('kodPapar'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); } catch(e){} }
+async function kpMuat(){
+  if (!KP.on) return;
+  clearTimeout(KP.retry);
+  try {
+    const d = await apiPost({ type:'coord_or_kod', pin: STATE.coPin });
+    if (!KP.on) return;
+    if (!d || d.ok === false) throw new Error((d && d.error) || 'Gagal');
+    if (!d.wajib){ $('kpKod').textContent = '—'; $('kpBaki').textContent = 'Kod hadir dimatikan (Tetapan: ORIENTASI_KOD_HADIR = TIDAK). Staf hanya tekan "Saya hadir".'; $('kpBar').style.width = '0%'; return; }
+    KP.tamat = Date.now() + d.baki * 1000; KP.saat = d.saat || 30;
+    $('kpKod').textContent = kpFmt(d.kod); $('kpMsg').textContent = ''; kpTick();
+  } catch(e){
+    $('kpMsg').textContent = 'Tidak dapat memuatkan kod. Mencuba semula…';
+    KP.retry = setTimeout(kpMuat, 3000);
+  }
+}
+function kpTick(){
+  if (!KP.on || !KP.tamat) return;
+  const baki = (KP.tamat - Date.now()) / 1000;
+  const bar = $('kpBar'); bar.style.width = Math.max(0, Math.min(100, baki / KP.saat * 100)) + '%'; bar.classList.toggle('lw', baki < 8);
+  $('kpBaki').textContent = baki > 0 ? 'Kod bertukar dalam ' + Math.ceil(baki) + ' saat' : 'Menukar kod…';
+  if (baki <= 0 && !KP.retry){ KP.retry = setTimeout(function(){ KP.retry = null; kpMuat(); }, 200); }
+}
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && KP.on) tutupKodPapar(); });
 async function orHadirKlik(btn){
   busy(btn, true, orT('Merekod…', 'Recording…'));
   try {
-    const d = await apiPost({ type: 'orientasi_hadir', id: STATE.profil.id });
+    const kEl = document.getElementById('orKod'); const d = await apiPost({ type: 'orientasi_hadir', id: STATE.profil.id, kod: kEl ? kEl.value.replace(/\D/g, '') : '' });
     if (d && d.ok !== false){ OU.s = d; OU.at = Date.now(); orPanelRender(); return; }
     busy(btn, false); orRalat((d && d.error) || orT('Gagal merekod kehadiran.', 'Could not record attendance.'));
   } catch(e){ busy(btn, false); orRalat(orT('Sambungan gagal. Cuba lagi.', 'Connection failed. Please try again.')); }
